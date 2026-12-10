@@ -9,6 +9,7 @@ export const ERRORS = {
   netlify_auth_failed: { retryable: true, nextAction: "Retry connect" },
   forbidden: { retryable: false, nextAction: "None" },
   rate_limited: { retryable: true, nextAction: "Wait a minute" },
+  bad_request: { retryable: false, nextAction: "Fix the request" },
 };
 
 export class HourtownError extends Error {

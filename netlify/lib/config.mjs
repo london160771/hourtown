@@ -1,0 +1,9 @@
+export const AI_MODEL = "claude-haiku-5-5";
+export const AI_EFFORT = "low";
+export const AI_TIMEOUT_MS = 20000;
+export const AI_MAX_RETRIES = 0;
+export const CLASSIFY_MAX_TOKENS = 4000;
+export const REPORT_MAX_TOKENS = 600;
+export const MAX_LABEL_CHARS = 40;
+export const MAX_REPORT_WORDS = 90;
+export const BODY_LIMITS = { classify: 64 * 1024, report: 16 * 1024, save: 256 * 1024 };

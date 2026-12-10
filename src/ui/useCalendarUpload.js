@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { readCalendar, summaryWithRules } from "../core/pipeline.js";
+import { readCalendar } from "../core/pipeline.js";
+import { buildCity } from "../services/buildCity.js";
 import { yearsWithEvents as parsedYears } from "../core/calendar/parse.js";
 import { HourtownError } from "../core/errors.js";
 
@@ -21,12 +22,9 @@ export function useCalendarUpload(onBuilt) {
   const build = useCallback(
     async (occurrences, year) => {
       try {
-        setState((s) => ({ ...s, status: "sorting", step: STEP.sorting, year }));
+        const city = await buildCity(occurrences, year, (status) => setState((s) => ({ ...s, status, step: STEP[status], year })));
         await nextFrame();
-        const summary = summaryWithRules({ occurrences, year, createdAt: new Date().toISOString() });
-        setState((s) => ({ ...s, status: "building", step: STEP.building }));
-        await nextFrame();
-        onBuilt({ summary, occurrences, years: parsedYears(occurrences) });
+        onBuilt({ ...city, occurrences, years: parsedYears(occurrences) });
       } catch (cause) {
         setState((s) => ({ ...s, status: "error", error: asError(cause) }));
       }

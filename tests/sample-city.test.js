@@ -21,6 +21,6 @@ describe("sample city (PRD §19, INV-5)", () => {
     expect(sample.months).toHaveLength(12);
     expect(sample.series.map((s) => s.id)).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7"]);
     sample.netlify.sites.forEach((site) => expect(site.deploysByMonth).toHaveLength(12));
-    expect(Object.keys(sample).sort()).toEqual(["createdAt", "months", "netlify", "report", "series", "sortedBy", "v", "year", "sample"].sort());
+    expect(Object.keys(sample).sort()).toEqual(["createdAt", "months", "netlify", "report", "reportBy", "series", "sortedBy", "v", "year", "sample"].sort());
   });
 });

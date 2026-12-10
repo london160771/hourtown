@@ -42,7 +42,7 @@ function rankSeries(entries) {
   );
 }
 
-export function buildSummary({ year, seriesList, classes, sortedBy, netlify = null, report = "", createdAt, sample = false }) {
+export function buildSummary({ year, seriesList, classes, sortedBy, netlify = null, report = "", reportBy = "template", createdAt, sample = false }) {
   const months = emptyMonths();
   const classByKey = new Map(classes.map((c) => [c.key, c]));
   const entries = seriesList.map((series) => {
@@ -67,6 +67,7 @@ export function buildSummary({ year, seriesList, classes, sortedBy, netlify = nu
     series,
     netlify,
     report,
+    reportBy,
     createdAt,
   };
 }

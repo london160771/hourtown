@@ -2,6 +2,7 @@ import { HourtownError } from "./errors.js";
 import { occurrencesFromBytes, yearsWithEvents, occurrencesInYear, pickYear } from "./calendar/parse.js";
 import { groupSeries } from "./calendar/series.js";
 import { classifyWithRules } from "./classify/rules.js";
+import { titlesForAi, applyAiItems } from "./classify/merge.js";
 import { buildSummary } from "./summary/build.js";
 
 export function readCalendar(bytes, options) {
@@ -18,8 +19,17 @@ export function seriesForYear(occurrences, year) {
   return groupSeries(inYear);
 }
 
-export function summaryWithRules({ occurrences, year, createdAt }) {
+export function prepareYear(occurrences, year) {
   const seriesList = seriesForYear(occurrences, year);
   const classes = classifyWithRules(seriesList);
-  return buildSummary({ year, seriesList, classes, sortedBy: "rules", createdAt });
+  return { year, seriesList, classes, titles: titlesForAi(seriesList, classes) };
+}
+
+export function summaryFromPrepared(prepared, { aiItems = null, createdAt }) {
+  const classes = aiItems ? applyAiItems(prepared.seriesList, prepared.classes, aiItems) : prepared.classes;
+  return buildSummary({ year: prepared.year, seriesList: prepared.seriesList, classes, sortedBy: aiItems ? "ai" : "rules", createdAt });
+}
+
+export function summaryWithRules({ occurrences, year, createdAt }) {
+  return summaryFromPrepared(prepareYear(occurrences, year), { createdAt });
 }

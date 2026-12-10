@@ -350,7 +350,8 @@ No extra endpoints beyond this table.
 | 2026-12-10 | Shared slugs: 12 random characters from a 57-character alphabet without look-alikes (0/O, 1/l/I). Delete keys: 24 random bytes, stored only as a SHA-256 hash, checked in constant time | FR-SAFE-002 (≥ 10 random chars), FR-SHARE-003. |
 | 2026-12-10 | The sample city can't be shared (`sample: true` is rejected), and every summary is checked against the exact §14 shape (no extra keys at any level, size and type limits) in `src/core/summary/validate.js`, shared by browser and server | INV-2. |
 | 2026-12-10 | New error code `city_unavailable` (Database down when opening or deleting a city) | `city_not_found` isn't retryable; a Database outage is. |
-| 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. Branch deploys are not named, so Database checks should happen on the production site after the Phase 4 merge. |
+| 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. **Update (Phase 4 evidence):** the `dev` branch deploy also got `NETLIFY_DB_URL` and the migrations; save/open/delete worked there on 2026-12-10, so Database checks can run on `dev` first. |
+| 2026-12-10 | Logo: an isometric toy-town tower with lit windows and a teal Netlify block on a grass tile, night-sky background, prototype palette. `public/logo.svg` (also the favicon), PNGs made by `npm run icons` | Owner asked for a logo and favicon. |
 
 ---
 

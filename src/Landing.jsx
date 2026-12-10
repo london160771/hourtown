@@ -29,7 +29,7 @@ export default function Landing({ navigate, onBuilt }) {
         <UploadPanel onBuilt={onBuilt} onSample={() => navigate("/sample")} onClose={() => setUploading(false)} />
       ) : (
         <section className="hero pan" aria-labelledby="hero-title">
-          <h1 id="hero-title">Hourtown</h1>
+          <h1 id="hero-title" className="brand"><img src="/logo.svg" alt="" width="44" height="44" />Hourtown</h1>
           <p className="tagline">{TAGLINE}</p>
           <ol className="flow" aria-label="How it works">
             {FLOW.map((step) => (

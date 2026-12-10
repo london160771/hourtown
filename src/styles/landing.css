@@ -30,3 +30,5 @@
 .privacy-page dt { font-weight: 700; }
 .privacy-page dd { margin: 2px 0 0; color: var(--mute); }
 .privacy a { color: inherit; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { border-radius: 10px; flex: none; }

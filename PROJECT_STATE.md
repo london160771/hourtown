@@ -81,7 +81,7 @@ See `REAL_VS_MOCKED.md`. Short version: nothing built yet.
 ## 9. Handoff notes
 
 - **Read first:** `CLAUDE.md`, the PRD sections for the active phase, then this file.
-- **Branch:** `main` · **Uncommitted work:** no
+- **Branch:** `dev` (daily work), `main` (production, milestone merges only) · **Uncommitted work:** no
 - **Env vars needed:** `VITE_NETLIFY_CLIENT_ID` (Phase 5, public), `HOURTOWN_AI_MOCK` (tests/local only)
 - **Watch out for:** AI Gateway needs one production deploy first; never push to `main` after Dec 15, 08:59 WAT.
 
@@ -89,4 +89,5 @@ See `REAL_VS_MOCKED.md`. Short version: nothing built yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-10** — Credits plan added: `dev` branch + milestone merges, rules-first AI, daily AI cap, no API key needed.
 - **2026-12-10** — Docs set up (PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED) and look prototype added.

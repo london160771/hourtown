@@ -148,7 +148,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | FR-CAL-002 | P0 | Group occurrences into series: same recurring UID, or same normalized title (lowercase, trimmed, emoji and digits stripped). | A weekly event with 52 occurrences = 1 series with 52 occurrences. |
 | FR-CAL-003 | P0 | Count cancelled meetings: `STATUS:CANCELLED` occurrences and EXDATE-removed occurrences. | Fixture with 3 cancelled → `cancelled = 3` in the right months. |
 | FR-CAL-004 | P0 | All-day and multi-day events are not counted as meeting hours. Multi-day all-day events are travel/holiday candidates. | A 5-day all-day event adds 5 travel days and 0 meeting hours. |
-| FR-AI-001 | P0 | `/api/classify` sends unique series titles to AI Gateway and gets back, per series, a `category` (`meeting`, `focus`, `travel`, `personal`, `other`) and a short safe `label` with no people's names. | Response is validated against a strict schema. Invalid or late (> 20 s) → rule-based fallback, and the UI shows "Sorted with simple rules". |
+| FR-AI-001 | P0 | **Rules first:** simple rules sort obvious titles in the browser. Only unclear titles from the biggest series (max 80) go to `/api/classify`, which asks AI Gateway for compact answers: per series, a `category` (`meeting`, `focus`, `travel`, `personal`, `other`) and a short safe `label` with no people's names. | Response is validated against a strict schema. Invalid or late (> 20 s) → rule-based fallback, and the UI shows "Sorted with simple rules". |
 | FR-AI-002 | P0 | `/api/report` writes the Mayor's report (≤ 90 words) from aggregate numbers only. Numbers are placeholders the app fills in (e.g. `{meetingHours}`), so the AI can never get a number wrong. | Report text contains no digits that didn't come from placeholders (test). AI failure → a short template report, labelled. |
 | FR-CITY-001 | P0 | Layout is deterministic: the same summary always gives the same city. | Test: layout(summary) is identical across 3 runs. |
 | FR-CITY-002 | P0 | 12 month districts. Meeting series → towers (height from that month's hours). Focus hours → parks with trees. Cancelled → ruins. Travel/holiday days → beach or airport. | Each object type renders for the sample city. Tower heights follow the hours. |
@@ -166,6 +166,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | FR-TZ-001 | P0 | Works in any time zone and with all-day events from any calendar app. Month boundaries use the viewer's local time zone. | Fixtures with UTC, America/Los_Angeles and Africa/Lagos events give the expected month counts. |
 | FR-SHARE-003 | P0 | Delete my shared city: a delete key is returned on save and kept in the browser (localStorage). A "Delete this city" button appears for the creator. | DELETE with the right key removes the row; a wrong key gets `forbidden`. |
 | FR-SAFE-001 | P0 | Rate limits on every `/api/*` function, using Netlify's built-in function rate limiting (check the docs). Suggested: classify/report 10 per minute per IP, save 5 per minute per IP. | Exceeding the limit returns 429 with code `rate_limited`; the UI shows "Too many tries — wait a minute". |
+| FR-SAFE-003 | P0 | Daily AI limit: a counter in Netlify Database (`ai_usage`) caps AI-sorted builds per day (config, default 150). Over the limit → rules only, labelled "Sorted with simple rules". | Counter test; at the cap, classify returns `sortedBy: "rules"` without calling AI. |
 | FR-SAFE-002 | P0 | Shared city pages are unlisted: random slugs, `noindex` meta, no public gallery. | Slug ≥ 10 random chars; page has `<meta name="robots" content="noindex">`. |
 | FR-PRIV-001 | P0 | Privacy page `/privacy` in plain words: what stays in the browser, what goes to AI, what is stored, how to delete. Linked from the upload panel and the footer. | Page exists; its statements match PRD §11 and the code. |
 | FR-P1-001 | P1 | Visit a friend's city side by side: `/compare/:a/:b`. | Two cities, same month slider. |
@@ -176,7 +177,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 
 ## 11. Domain rules and invariants
 
-- **INV-1 (privacy):** the raw `.ics`, event times, attendees, locations and descriptions never leave the browser. Only trimmed titles (≤ 80 chars, ≤ 400 unique) go to `/api/classify`.
+- **INV-1 (privacy):** the raw `.ics`, event times, attendees, locations and descriptions never leave the browser. Only trimmed titles (≤ 80 chars, ≤ 80 unique) go to `/api/classify`.
 - **INV-2 (storage):** Database rows contain only the summary schema (§14). The API rejects any extra fields (`invalid_summary`).
 - **INV-3 (one source):** every number on screen is read from the summary object. No component recalculates a number on its own.
 - **INV-4 (honest AI):** AI output is never trusted blindly: schema-validated, categories from the fixed list only, labels checked for length. Report numbers come only from placeholders.
@@ -205,6 +206,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 ## 12. Non-functional requirements
 
 - **Security:** no secrets in the browser (the OAuth client ID is public by design). Request size limits on all functions: classify ≤ 64 KB, report ≤ 16 KB, save ≤ 256 KB. Slugs are random (≥ 10 chars), not guessable.
+- **Credits budget:** the Free plan has 300 credits a month for everything; each production deploy costs 15; AI costs 180 credits per $1. Target: a city build costs well under 1 credit. Use the cheapest capable model, rules first, compact outputs, the daily cap (FR-SAFE-003), and few production deploys (CLAUDE.md §13).
 - **Cost:** at most 1 classify call and 1 report call per city build. Batch all titles in one request. Rate limits (FR-SAFE-001) cap spend from any one visitor.
 - **Public scale:** no per-user server state except shared summaries. The app must keep working for thousands of visitors a day on Netlify's free credit-based plan limits; if credits run low, AI falls back to rules (labelled) instead of breaking.
 - **Performance targets (label as targets until measured):** city of 3,000 events ready in ≤ 5 s on a mid laptop. 60 fps desktop, ≥ 30 fps on a mid phone. Use instanced meshes for repeated objects.
@@ -260,13 +262,15 @@ Browser → api.netlify.com (read-only, user's own OAuth token, never sent to ou
 ```
 `months` has exactly 12 items. `netlify` is `null` when not connected. Site names are the public Netlify site names the user chose; the user can hide the district before sharing.
 
+**Table `ai_usage`:** `day` (date, pk) · `count` (int).
+
 **Table `cities`:** `id` (uuid, pk) · `slug` (text, unique) · `summary` (jsonb) · `delete_key_hash` (text) · `created_at` (timestamptz).
 
 **Endpoints:**
 
 | Method | Path | Input | Output | Errors |
 |---|---|---|---|---|
-| POST | `/api/classify` | `{ titles: string[] }` (≤ 400, each ≤ 80 chars) | `{ items: [{ title, category, label }], sortedBy }` | `ai_unavailable` (falls back, still 200 with `sortedBy: "rules"`) |
+| POST | `/api/classify` | `{ titles: string[] }` (≤ 80, each ≤ 80 chars) | `{ items: [{ title, category, label }], sortedBy }` | `ai_unavailable` (falls back, still 200 with `sortedBy: "rules"`) |
 | POST | `/api/report` | `{ stats }` (aggregates only) | `{ template, sortedBy }` | `ai_unavailable` (template fallback) |
 | POST | `/api/cities` | `{ summary }` | `{ slug, deleteKey }` | `invalid_summary`, `save_failed` |
 | GET | `/api/cities/:slug` | — | `{ summary }` | `city_not_found` |
@@ -313,7 +317,9 @@ No extra endpoints beyond this table.
 | 2026-12-10 | Calendar parsed in the browser; only titles go to AI | Privacy (INV-1) |
 | 2026-12-10 | No people/neighbours in v1 | Event titles contain names; privacy |
 | 2026-12-10 | Report numbers via placeholders | AI can never misstate a number (INV-4) |
-| 2026-12-10 | AI model: a small, fast model available in AI Gateway (check the docs' current list; prefer a Claude Haiku-class or Gemini Flash-Lite-class model) | Cost and speed; one call per build |
+| 2026-12-10 | AI model: the cheapest capable model in AI Gateway's current list (prefer a Gemini Flash-Lite-class model; check Netlify's per-model price table) | Credits; one small call per build |
+| 2026-12-10 | No API key: AI Gateway uses Netlify's provider keys; cost comes from Netlify credits | Owner has no provider key |
+| 2026-12-10 | Work on `dev`; merge to `main` only at ~6 milestones | Each production deploy costs 15 of 300 monthly credits |
 
 ---
 
@@ -466,8 +472,8 @@ The agent builds phases in order and continues to the next phase automatically w
 
 ### Phase 4 — Database + sharing (Gate 0, premise 3)
 - **Goal:** Share my city.
-- **Scope:** `@netlify/database` setup + migration for `cities`; `cities.mjs` (POST, GET, DELETE); share button + copy link; delete-my-city; `/c/:slug` read-only view with `noindex`; rate limits; INV-2 enforcement; `/privacy` page.
-- **Acceptance:** FR-SHARE-001/002/003, FR-SAFE-001/002, FR-PRIV-001 on the deployed site; extra fields rejected.
+- **Scope:** `@netlify/database` setup + migrations for `cities` and `ai_usage`; daily AI cap (FR-SAFE-003); `cities.mjs` (POST, GET, DELETE); share button + copy link; delete-my-city; `/c/:slug` read-only view with `noindex`; rate limits; INV-2 enforcement; `/privacy` page.
+- **Acceptance:** FR-SHARE-001/002/003, FR-SAFE-001/002/003, FR-PRIV-001 on the deployed site; extra fields rejected.
 - **Tests:** schema rejection; slug format; handler tests with a DB stub.
 - **Review:** Checkpoint B.
 
@@ -513,6 +519,7 @@ Order: poster PNG → compare cities → GPX trails. Each one is its own commit;
 | Netlify OAuth/CORS doesn't work from the browser | Medium | Personal-token fallback (in memory) |
 | 3D too slow on phones | High | Instancing, pixel ratio ≤ 2, smaller shadows on phones, list view |
 | Scope creep (extras before polish) | High | P1 only in Phase 7 |
+| Running out of the 300 monthly credits (site paused) | Critical | `dev` branch + milestone merges; rules first; cheap model; daily AI cap; owner may move to Personal plan at launch |
 | Deploy after the deadline | Critical | Freeze rule in §28 and CLAUDE.md §14 |
 
 ---

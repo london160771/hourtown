@@ -60,6 +60,7 @@ Project invariants, state machine and error codes: **PRD §11**. Always:
 - **Fail closed, stay useful:** if AI, Database or Netlify fails, show what's real and say what's missing. Never invent a value.
 - **One source:** every number on screen is read from the city summary (PRD §14). Components never recompute numbers on their own.
 - **Privacy:** the raw calendar stays in the browser. Only trimmed titles go to `/api/classify`. Only the summary goes to the Database.
+- **Credits:** the Free plan has 300 credits a month for everything. Each production deploy (merge to `main`) costs 15. Keep AI calls tiny: rules first, max 80 titles, cheapest capable model, daily cap (PRD FR-SAFE-003). No API key is needed — AI Gateway uses Netlify's keys.
 - **Public safety:** every `/api/*` function has size limits and rate limits (PRD FR-SAFE-001). Shared cities are unlisted and deletable.
 - **Structured errors only:** every failure has a stable `code`, `retryable`, `nextAction`. No bare catch, no swallowed errors.
 
@@ -129,7 +130,7 @@ When you're done, reply with: [exactly what to send back, e.g. "done" + the live
 ```
 
 Known manual steps (fill in exact details when you reach them; check Netlify's current UI wording in the docs first):
-- **M1 (after Phase 0) — Connect the repo to Netlify:** create a Netlify account if needed (free, credit-based plan); Add new project → Import from Git → GitHub → pick this repo → Deploy; copy the live URL. Also ask the owner to try their own calendar export on the live site once Phase 2 is live (real-data check).
+- **M1 (after Phase 0) — Connect the repo to Netlify:** create a Netlify account if needed (free, credit-based plan); Add new project → Import from Git → GitHub → pick this repo, production branch `main` → Deploy; turn on branch deploys for `dev`; copy the live URL and the `dev` branch URL. Also ask the owner to try their own calendar export on the live site once Phase 2 is live (real-data check).
 - **M2 (start of Phase 5) — Create the Netlify OAuth app:** Netlify → User settings → Applications → OAuth → New OAuth app; redirect URI = `<live URL>/oauth/callback`; add the client ID as env var `VITE_NETLIFY_CLIENT_ID` in the project's environment variables; trigger a redeploy.
 - **M3 (end of Phase 6) — Submit:** give the owner `SUBMISSION.md` with every field ready to paste and the form link (https://www.netlify.com/unwrapped/submit/).
 
@@ -142,17 +143,18 @@ At each checkpoint, do a self-review pass before committing: re-read the phase d
 
 ## 13. Git
 
-- **Commit and push at the end of every phase**, after `npm run verify` passes and the phase matches the docs. No approval needed.
+- **Work on the `dev` branch.** Commit and push to `dev` at the end of every phase, after `npm run verify` passes and the phase matches the docs. No approval needed. Pushes to `dev` make branch deploys, not production deploys — confirm this in Netlify's billing docs at Phase 0 and log it in PRD §16.
+- **Merge `dev` → `main` only at milestones** (each one is a production deploy = 15 credits): end of Phase 0 (needed for M1 and to switch on AI Gateway), Phase 2, Phase 3, Phase 4, Phase 5, Phase 6. Never merge for small fixes alone; batch them.
 - Inside a long phase you may commit smaller working steps; push at least once per phase.
 - Plain conventional messages: `feat: phase 2 — city renders sample year`, `fix:`, `docs:`, `test:`.
-- Work on `main` unless the owner says otherwise (Netlify deploys `main`).
+- `main` = production (live site). `dev` = daily work.
 - Never force-push, never rewrite history, never commit secrets or `.env` files.
 - Report the pushed commit hash in the phase report and in `PROJECT_STATE.md`.
 
 ## 14. Deadline discipline
 
 - **After the internal cutoff (Dec 14, 11:00 PM WAT):** no new features. Fixes only (broken links, README errors, secrets).
-- **After the official deadline (Dec 15, 08:59 WAT): do not push to `main` at all** until winners are announced (Dec 18). Pushing triggers a production deploy, which can disqualify the entry. Park work on a separate branch.
+- **After the official deadline (Dec 15, 08:59 WAT): do not push or merge to `main` at all** until winners are announced (Dec 18). Pushing triggers a production deploy, which can disqualify the entry. Park work on a separate branch.
 
 ## 15. Definition of done
 

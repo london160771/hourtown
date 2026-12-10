@@ -4,7 +4,7 @@ import CityPage from "./pages/CityPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import YearSelect from "./ui/YearSelect.jsx";
 import { useRoute } from "./useRoute.js";
-import { summaryWithRules } from "./core/pipeline.js";
+import { buildCity } from "./services/buildCity.js";
 import sample from "./data/sample-city.json";
 
 function HomeButton({ navigate, label, children }) {
@@ -26,18 +26,23 @@ export default function App() {
     },
     [navigate],
   );
-  const changeYear = useCallback((year) => {
-    setCalendar((current) => ({ ...current, summary: summaryWithRules({ occurrences: current.occurrences, year, createdAt: new Date().toISOString() }) }));
-  }, []);
+  const changeYear = useCallback(
+    async (year) => {
+      const city = await buildCity(calendar.occurrences, year);
+      setCalendar((current) => ({ ...current, ...city }));
+    },
+    [calendar],
+  );
 
   if (path === "/") return <Landing navigate={navigate} onBuilt={built} />;
   if (path === "/sample") return <CityPage key="sample" summary={sample} actions={<HomeButton navigate={navigate} label="Build your own" />} />;
   if (path === "/city" && calendar) {
-    const { summary, years } = calendar;
+    const { summary, years, notice } = calendar;
     return (
       <CityPage
         key={summary.createdAt}
         summary={summary}
+        notice={notice}
         actions={
           <HomeButton navigate={navigate} label="Start over">
             <YearSelect years={years} year={summary.year} onYear={changeYear} />

@@ -44,7 +44,7 @@
 
 @media (max-width: 900px) { .hint { display: none; } }
 @media (max-width: 700px) {
-  .sub, .report { display: none; }
+  .sub, .report, .report-tag { display: none; }
   .top { padding: 12px 14px; }
   .ins { font-size: 14px; }
   .card { left: 16px; right: 16px; width: auto; bottom: 112px; }

@@ -1,7 +1,7 @@
 import { MONTHS_SHORT } from "../core/months.js";
 import { statsThrough, headlineInsight } from "../core/summary/selectors.js";
 import { displayHours } from "../core/format.js";
-import { CITY_SUB, SAMPLE_TAG, RULES_TAG, AI_TAG } from "../copy.js";
+import { CITY_SUB, SAMPLE_TAG, RULES_TAG, AI_TAG, REPORT_FALLBACK_TAG, NOTICE_TEXT } from "../copy.js";
 
 function tagFor(summary) {
   if (summary.sample) return SAMPLE_TAG;
@@ -14,7 +14,7 @@ function insightText(insight) {
   return insight.deploys === null ? base : `${base} You shipped ${insight.deploys} deploys that month.`;
 }
 
-export default function TitleCard({ summary, month, view, onView, actions }) {
+export default function TitleCard({ summary, month, view, onView, actions, notice }) {
   const stats = statsThrough(summary, month);
   return (
     <header className="top pan">
@@ -38,6 +38,8 @@ export default function TitleCard({ summary, month, view, onView, actions }) {
       </div>
       <p className="ins">{insightText(headlineInsight(summary))}</p>
       {summary.report && <p className="report">{summary.report}</p>}
+      {summary.report && !summary.sample && summary.reportBy !== "ai" && <p className="tag report-tag">{REPORT_FALLBACK_TAG}</p>}
+      {notice && <p className="tag notice" role="status">{NOTICE_TEXT[notice]}</p>}
       <p className={summary.sample ? "tag sample" : "tag"}>{tagFor(summary)}</p>
       {actions}
     </header>

@@ -165,7 +165,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | FR-YEAR-001 | P0 | Year picker. Default: 2026 (the review year). The picker lists only years that have events in the file. | A file with 2025 and 2026 events can build either year. |
 | FR-TZ-001 | P0 | Works in any time zone and with all-day events from any calendar app. Month boundaries use the viewer's local time zone. | Fixtures with UTC, America/Los_Angeles and Africa/Lagos events give the expected month counts. |
 | FR-SHARE-003 | P0 | Delete my shared city: a delete key is returned on save and kept in the browser (localStorage). A "Delete this city" button appears for the creator. | DELETE with the right key removes the row; a wrong key gets `forbidden`. |
-| FR-SAFE-001 | P0 | Rate limits on every `/api/*` function, using Netlify's built-in function rate limiting (check the docs). Suggested: classify/report 10 per minute per IP, save 5 per minute per IP. | Exceeding the limit returns 429 with code `rate_limited`; the UI shows "Too many tries — wait a minute". |
+| FR-SAFE-001 | P0 | Rate limits on `/api/*` functions, using Netlify's built-in function rate limiting (max 2 rules per project on Free, see §16): classify 10 per minute per IP, cities 5 per minute per IP; report is covered by the daily AI cap. Size limits on every function. | Exceeding the limit returns 429 with code `rate_limited`; the UI shows "Too many tries — wait a minute". |
 | FR-SAFE-003 | P0 | Daily AI limit: a counter in Netlify Database (`ai_usage`) caps AI-sorted builds per day (config, default 150). Over the limit → rules only, labelled "Sorted with simple rules". | Counter test; at the cap, classify returns `sortedBy: "rules"` without calling AI. |
 | FR-SAFE-002 | P0 | Shared city pages are unlisted: random slugs, `noindex` meta, no public gallery. | Slug ≥ 10 random chars; page has `<meta name="robots" content="noindex">`. |
 | FR-PRIV-001 | P0 | Privacy page `/privacy` in plain words: what stays in the browser, what goes to AI, what is stored, how to delete. Linked from the upload panel and the footer. | Page exists; its statements match PRD §11 and the code. |
@@ -200,6 +200,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | `netlify_auth_failed` | OAuth error / denied | yes | Retry connect |
 | `forbidden` | wrong delete key | no | — |
 | `rate_limited` | too many requests from one IP | yes | Wait a minute |
+| `bad_request` | wrong method, body too large or invalid input to an `/api/*` function | no | Fix the request |
 
 ---
 
@@ -257,6 +258,7 @@ Browser → api.netlify.com (read-only, user's own OAuth token, never sent to ou
   "series": [{ "id": "s1", "label": "Weekly sync", "category": "meeting", "totalHours": 0 }],
   "netlify": { "sites": [{ "name": "my-site", "deploysByMonth": [0,0,0,0,0,0,0,0,0,0,0,0] }] } ,
   "report": "text with {placeholders} already filled",
+  "reportBy": "ai | template",
   "createdAt": "ISO date"
 }
 ```
@@ -336,6 +338,11 @@ No extra endpoints beyond this table.
 | 2026-12-10 | Upload builds the default year straight away; the year picker sits on the city page when the file has more than one year | Ongoing recurring meetings always reach next year, so asking first would show a picker for almost every real file. FR-YEAR-001 still met. |
 | 2026-12-10 | Year playback: 0.5 s start + 0.8 s per month (≈ 9.3 s to December) | FR-SAMPLE-001: built city in ≤ 10 s. |
 | 2026-12-10 | No cars on the roads | Decoration not backed by data; every object in the city must come from real data (core guarantee). |
+| 2026-12-10 | AI model: `claude-haiku-5-5` via the Anthropic SDK zero-config client, effort `low`, structured JSON output, 20 s timeout, no retries | Evidence (Phase 3): AI Gateway overview model/price table — claude-haiku-5-5 $0.10 / $0.50 per 1M tokens in/out; gpt-4o-mini $0.15 / $0.60; gemini-3.1-flash-lite $0.25 / $1.50. Cheapest capable model wins (replaces the "prefer Gemini Flash-Lite" row). Closes open question 1. |
+| 2026-12-10 | Rate limits: `config.rateLimit` in the function (`windowLimit`, `windowSize` seconds, `aggregateBy: ["ip","domain"]`). `/api/classify` 10 per 60 s now; `/api/cities` 5 per 60 s in Phase 4. `/api/report` has no rule: it is limited by the daily AI cap (FR-SAFE-003) and only runs after a classify call. | Evidence (Phase 3): Netlify rate-limiting docs — code-based rules are capped at 2 per project on the Free plan, so 3 functions cannot each have one. Netlify's own 429 body is not ours; the browser maps any 429 to `rate_limited`. Corrects FR-SAFE-001. Closes open question 3. |
+| 2026-12-10 | `/api/classify` also gets the biggest *clear* titles (after the unclear ones, still max 80) so AI can give them name-free labels; rule categories stay for titles the rules are sure about | Rule labels can still hold people's names ("1:1 with Sam"); the AI label hides them. Rules stay the source of truth for sure categories. |
+| 2026-12-10 | Summary gets `reportBy: "ai" \| "template"` so the UI can show "Short report (AI unavailable)" | FR-AI-002 needs the fallback labelled; the summary is the one source for the UI. |
+| 2026-12-10 | New error code `bad_request` for wrong method, too-large body or invalid input to `/api/*` | Every failure needs a stable code (CLAUDE.md §6). |
 | 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. Branch deploys are not named, so Database checks should happen on the production site after the Phase 4 merge. |
 
 ---
@@ -585,6 +592,6 @@ Order: poster PNG → compare cities → GPX trails. Each one is its own commit;
 
 | # | Question | Owner | Decide by |
 |---|---|---|---|
-| 1 | Exact AI Gateway model ID to use | Agent (from docs) | Phase 3 |
-| 3 | Exact Netlify rate-limit config syntax for Functions | Agent (from docs) | Phase 3 |
+| 1 | ~~Exact AI Gateway model ID to use~~ — closed: `claude-haiku-5-5` (§16) | Agent (from docs) | Phase 3 |
+| 3 | ~~Exact Netlify rate-limit config syntax for Functions~~ — closed (§16) | Agent (from docs) | Phase 3 |
 | 2 | Does the Netlify API return full 2026 deploy history for busy sites? | Agent (evidence) | Phase 5 |

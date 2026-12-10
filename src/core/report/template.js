@@ -6,9 +6,16 @@ export const FALLBACK_TEMPLATE =
 
 const PLACEHOLDER = /\{(\w+)\}/g;
 
+export const REPORT_PLACEHOLDERS = ["year", "meetingHours", "focusHours", "cancelled", "travelDays", "deploys", "busiestMonth", "quietestMonth", "meetingSeries"];
+
 export function busiestMeetingMonth(summary) {
   const hours = summary.months.map((m) => m.meetingHours);
   return hours.indexOf(Math.max(...hours));
+}
+
+export function quietestMeetingMonth(summary) {
+  const hours = summary.months.map((m) => m.meetingHours);
+  return hours.indexOf(Math.min(...hours));
 }
 
 export function reportValues(summary) {
@@ -21,6 +28,8 @@ export function reportValues(summary) {
     travelDays: totals.travelDays,
     deploys: totals.deploys,
     busiestMonth: MONTHS_FULL[busiestMeetingMonth(summary)],
+    quietestMonth: MONTHS_FULL[quietestMeetingMonth(summary)],
+    meetingSeries: summary.series.filter((s) => s.category === "meeting").length,
   };
 }
 

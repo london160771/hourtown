@@ -15,7 +15,7 @@ function paintSky(color) {
   document.body.style.backgroundColor = `#${color.getHexString()}`;
 }
 
-export default function CityPage({ summary, actions }) {
+export default function CityPage({ summary, actions, notice }) {
   const webgl = useMemo(() => hasWebGL(), []);
   const reducedMotion = useMemo(() => prefersReducedMotion(), []);
   const [view, setView] = useState(webgl ? "city" : "list");
@@ -55,7 +55,7 @@ export default function CityPage({ summary, actions }) {
           onMissed={close}
         />
       )}
-      <TitleCard summary={summary} month={month} view={view} onView={webgl ? changeView : undefined} actions={actions} />
+      <TitleCard summary={summary} month={month} view={view} onView={webgl ? changeView : undefined} actions={actions} notice={notice} />
       {webgl && <p className="hint pan">{HINT}</p>}
       <Timeline month={month} playing={playing} onMonth={setMonth} onToggle={toggle} />
       <BuildingCard card={hidden ? null : card} onClose={close} />

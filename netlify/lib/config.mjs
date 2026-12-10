@@ -6,4 +6,5 @@ export const CLASSIFY_MAX_TOKENS = 4000;
 export const REPORT_MAX_TOKENS = 600;
 export const MAX_LABEL_CHARS = 40;
 export const MAX_REPORT_WORDS = 90;
+export const REPORT_TARGET_WORDS = 60;
 export const BODY_LIMITS = { classify: 64 * 1024, report: 16 * 1024, save: 256 * 1024 };

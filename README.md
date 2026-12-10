@@ -4,7 +4,7 @@
 
 Hourtown turns your 2026 calendar and your Netlify deploys into a small 3D town. Every recurring meeting becomes a tower, focus time grows into parks, cancelled meetings turn to ruins, and every site you shipped rises in a glowing Netlify district. Drag through the months and watch the city build itself, from a winter morning to a snowy December night.
 
-[Live site](#) · [Sample city](#) · Built for Netlify Unwrapped (Week 2 — Year in review)
+[Live site](https://hourtown.netlify.app) · [Sample city](https://hourtown.netlify.app/sample) · Built for Netlify Unwrapped (Week 2 — Year in review)
 
 ## The problem
 A 1-hour weekly sync is 52 hours a year — more than a full work week. Calendars show one week at a time, and year-end wraps show stat cards you forget in a day. Nobody actually sees where their year went.

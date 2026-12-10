@@ -16,10 +16,12 @@
     "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "fflate": "0.8.4",
     "ical.js": "2.2.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

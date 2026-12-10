@@ -21,6 +21,10 @@ export default [
     },
   },
   {
+    files: ["src/city/**/*.{js,jsx}"],
+    rules: { "react-hooks/immutability": "off" },
+  },
+  {
     files: ["netlify/**/*.mjs", "scripts/**/*.mjs", "tests/**/*.js", "*.config.js"],
     languageOptions: {
       ecmaVersion: "latest",

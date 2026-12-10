@@ -14,4 +14,4 @@ Stated plainly. Kept in line with PRD §17 and the UI.
 
 **Fallbacks:** if AI Gateway fails, events are sorted with simple rules and the UI says "Sorted with simple rules". If the Database fails, the city still shows but can't be shared yet.
 
-**Not built yet:** the city view, AI, sharing and the Netlify district. Built so far: landing placeholder, `/api/health`, the calendar core and the sample city data. This line is updated as phases land.
+**Not built yet:** AI sorting and report (rules and a template report for now, labelled "Sorted with simple rules"), sharing, and the real Netlify district. The sample city's Netlify district uses made-up data and is labelled as sample. This line is updated as phases land.

@@ -12,7 +12,7 @@
 | **Hackathon / track** | Netlify Unwrapped — Week 2 (Track 2) — theme: **Year in review** — primitives: **AI Gateway + Database** |
 | **Official deadline** | Dec 14, 2026, 11:59 PM PT = **Dec 15, 2026, 08:59 WAT** |
 | **Internal cutoff** | **Dec 14, 2026, 11:00 PM WAT** (submission done by then) |
-| **Links** | Repo: [ ] · Live: [ ] · Sample city: [ ]/sample |
+| **Links** | Repo: https://github.com/london160771/hourtown · Live: https://hourtown.netlify.app · Sample city: https://hourtown.netlify.app/sample |
 | **Look reference** | `docs/prototype.html` (open it in a browser — this is the target look and feel) |
 
 > **This file is the only source of truth for requirements.** Agents read the relevant section before building and cite it (e.g. "PRD §10"). The PRD is corrected by evidence: when reality disagrees, fix this file and log it in §16.
@@ -330,6 +330,12 @@ No extra endpoints beyond this table.
 | 2026-12-10 | Expansion window: Jan 1 of review year − 5 to Dec 31 of review year + 1, max 20,000 occurrences per event. Years outside it are not offered in the picker. | Bounded iteration (CLAUDE.md §8) while still listing nearby years (FR-YEAR-001). |
 | 2026-12-10 | Summary keeps the top 40 series by hours; month totals still count every event. Hours are stored to 2 decimals. | Keeps the saved summary small (≤ 256 KB) without changing any total. |
 | 2026-12-10 | The year picker defaults to 2026; if the file has no 2026 events it defaults to the latest year in the file. Choosing an empty year gives `no_events_2026`. | FR-YEAR-001 + error table §11. |
+| 2026-12-10 | Rendering: R3F with `flat` (no tone mapping) and default color management, light intensities × π | three r155+ dropped legacy lights; × π keeps the prototype's r128 lighting values (`src/city/look.js`) giving the same look. Checked by screenshot. |
+| 2026-12-10 | ESLint `react-hooks/immutability` is off for `src/city/**` only | React Three Fiber updates three.js objects inside `useFrame` by design; the rule flags that pattern. All other React code keeps the rule. |
+| 2026-12-10 | Towers need ≥ 3 h of a meeting series in that month (prototype rule); smaller meetings still count in every total | Keeps districts readable (max 9 buildings). |
+| 2026-12-10 | Upload builds the default year straight away; the year picker sits on the city page when the file has more than one year | Ongoing recurring meetings always reach next year, so asking first would show a picker for almost every real file. FR-YEAR-001 still met. |
+| 2026-12-10 | Year playback: 0.5 s start + 0.8 s per month (≈ 9.3 s to December) | FR-SAMPLE-001: built city in ≤ 10 s. |
+| 2026-12-10 | No cars on the roads | Decoration not backed by data; every object in the city must come from real data (core guarantee). |
 | 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. Branch deploys are not named, so Database checks should happen on the production site after the Phase 4 merge. |
 
 ---

@@ -8,7 +8,41 @@ const VIEWPORTS = [
   { name: "desktop", width: 1280, height: 800 },
   { name: "phone", width: 390, height: 844 },
 ];
-const PAGES = [{ name: "landing", path: "/" }];
+const BUILD_WAIT_MS = 15000;
+const SETTLE_MS = 2500;
+const TAP_GRID = 12;
+const SHOTS = [
+  { name: "landing", path: "/", wait: SETTLE_MS },
+  { name: "sample-dec-built", path: "/sample", wait: BUILD_WAIT_MS },
+  { name: "sample-jan", path: "/sample", reduced: true, wait: SETTLE_MS, act: (page) => page.focus("input[type=range]").then(() => page.keyboard.press("Home")) },
+  { name: "card-open", path: "/sample", reduced: true, wait: SETTLE_MS, act: tapUntilCard },
+  { name: "list-view", path: "/sample", reduced: true, wait: SETTLE_MS, act: (page) => page.getByRole("button", { name: "List" }).click() },
+  { name: "no-webgl", path: "/sample?nogl", wait: SETTLE_MS },
+  { name: "upload", path: "/", wait: SETTLE_MS, act: (page) => page.getByRole("button", { name: "Build my city" }).click() },
+  { name: "uploaded-fixture", path: "/", reduced: true, wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/recurring.ics") },
+  { name: "upload-years", path: "/", wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/years.ics") },
+  { name: "upload-not-calendar", path: "/", wait: SETTLE_MS, act: (page) => uploadFile(page, "package.json") },
+];
+
+async function uploadFile(page, file) {
+  await page.getByRole("button", { name: "Build my city" }).click();
+  await page.setInputFiles("input[type=file]", file);
+}
+
+async function tapUntilCard(page, viewport) {
+  for (let row = 2; row < TAP_GRID - 1; row += 1) {
+    for (let col = 1; col < TAP_GRID - 1; col += 1) {
+      const x = (viewport.width * col) / TAP_GRID;
+      const y = (viewport.height * row) / TAP_GRID;
+      const onCanvas = await page.evaluate(([px, py]) => globalThis.document.elementFromPoint(px, py)?.tagName === "CANVAS", [x, y]);
+      if (!onCanvas) continue;
+      await page.mouse.click(x, y);
+      await page.waitForTimeout(150);
+      if (await page.locator(".card.show").count()) return;
+    }
+  }
+  throw new Error("No building found to tap");
+}
 const SERVER_WAIT_MS = 15000;
 const POLL_MS = 250;
 const GL_ARGS = ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"];
@@ -28,21 +62,28 @@ async function capture() {
   const browser = await chromium.launch({ args: GL_ARGS });
   try {
     for (const viewport of VIEWPORTS) {
-      const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-      for (const target of PAGES) {
-        await page.goto(BASE + target.path, { waitUntil: "networkidle" });
-        const file = `shots/${target.name}-${viewport.width}x${viewport.height}.png`;
+      for (const shot of SHOTS) {
+        const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+        page.on("pageerror", (error) => console.error(`page error on ${shot.name}: ${error.message}`));
+        if (shot.reduced) await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.goto(BASE + shot.path, { waitUntil: "networkidle" });
+        await page.waitForTimeout(shot.wait);
+        if (shot.act) {
+          await shot.act(page, viewport);
+          await page.waitForTimeout(SETTLE_MS);
+        }
+        const file = `shots/${shot.name}-${viewport.width}x${viewport.height}.png`;
         await page.screenshot({ path: file });
         console.log(`saved ${file}`);
+        await page.close();
       }
-      await page.close();
     }
   } finally {
     await browser.close();
   }
 }
 
-const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
+const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
 try {
   await waitForServer();
   await capture();

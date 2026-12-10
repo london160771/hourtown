@@ -21,6 +21,7 @@ export const PALETTE = {
   ruinsGround: "#d9cfbf",
   sand: "#f4e0a6",
   umbrella: "#ef6461",
+  pole: "#7a6a5a",
   pool: "#5aa9e6",
   islandRock: "#b88d68",
   islandTop: "#ddd3bd",

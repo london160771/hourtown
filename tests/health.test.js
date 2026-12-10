@@ -19,6 +19,7 @@ describe("health function", () => {
 
   it("reports AI as unavailable when the gateway variables are missing", () => {
     expect(healthStatus({})).toEqual({ ok: true, ai: false, aiMock: false, db: false });
+    expect(healthStatus({ NETLIFY_DB_URL: "postgres://x" }).db).toBe(true);
   });
 
   it("reports AI as available when both gateway variables are set", () => {

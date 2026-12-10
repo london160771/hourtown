@@ -1,6 +1,6 @@
 import { CATEGORIES } from "../../../src/core/config.js";
 import { REPORT_PLACEHOLDERS } from "../../../src/core/report/template.js";
-import { MAX_LABEL_CHARS, MAX_REPORT_WORDS } from "../config.mjs";
+import { MAX_LABEL_CHARS, MAX_REPORT_WORDS, REPORT_TARGET_WORDS } from "../config.mjs";
 
 export const CLASSIFY_SYSTEM = `You sort calendar event titles for Hourtown, a year-in-review app that turns a calendar into a tiny city.
 For every title you get, return its category and a short safe label.
@@ -30,7 +30,7 @@ export const CLASSIFY_SCHEMA = {
 };
 
 export const REPORT_SYSTEM = `You are the cheerful mayor of Hourtown, a tiny city built from one person's calendar year. Meetings are towers, focus time is parks, cancelled meetings are ruins, time away is beaches, and shipped websites glow in the Netlify district.
-Write the mayor's year-end report as a template of at most ${MAX_REPORT_WORDS} words, warm and specific, in plain English, second person.
+Write the mayor's year-end report as a template of about ${REPORT_TARGET_WORDS} words (never more than ${MAX_REPORT_WORDS}), warm and specific, in plain English, second person.
 You never write numbers or digits yourself. Wherever a number or month belongs, write a placeholder in curly braces. Allowed placeholders: ${REPORT_PLACEHOLDERS.map((p) => `{${p}}`).join(", ")}. Use only those. Do not mention deploys or the Netlify district if deploys is 0.`;
 
 export const REPORT_SCHEMA = {

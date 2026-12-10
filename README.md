@@ -1,3 +1,5 @@
+<img src="public/logo.svg" alt="Hourtown logo" width="72" height="72">
+
 # Hourtown
 
 **Your year in time, built as a tiny city you can explore.**

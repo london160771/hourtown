@@ -25,3 +25,10 @@
 .help { margin-top: 12px; font-size: 14px; }
 .help ul { margin: 8px 0 0; padding-left: 18px; }
 .help li { margin-bottom: 6px; }
+.privacy-page { max-height: calc(100dvh - 2 * var(--gap)); overflow: auto; }
+.privacy-page dl { margin: 0; display: grid; gap: 12px; }
+.privacy-page dt { font-weight: 700; }
+.privacy-page dd { margin: 2px 0 0; color: var(--mute); }
+.privacy a { color: inherit; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { border-radius: 10px; flex: none; }

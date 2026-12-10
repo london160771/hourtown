@@ -11,9 +11,20 @@ function unavailable(reason) {
   return errorBody("ai_unavailable", { reason });
 }
 
-async function run(env, { mock, request, validate }) {
+async function withinBudget(budget, kind) {
+  try {
+    return (await budget.take(kind)) ? null : "daily_cap";
+  } catch (cause) {
+    console.error("ai_budget_unavailable", cause?.name, cause?.message);
+    return "budget_unavailable";
+  }
+}
+
+async function run(env, budget, { kind, mock, request, validate }) {
   if (aiMockEnabled(env)) return { value: validate(mock()), sortedBy: "ai" };
   if (!aiGatewayConfigured(env)) return { error: unavailable("gateway_not_configured") };
+  const blocked = await withinBudget(budget, kind);
+  if (blocked) return { error: unavailable(blocked) };
   try {
     return { value: validate(await request()), sortedBy: "ai" };
   } catch (cause) {
@@ -22,9 +33,10 @@ async function run(env, { mock, request, validate }) {
   }
 }
 
-export async function classifyTitles(titles, env) {
+export async function classifyTitles(titles, env, budget) {
   if (titles.length === 0) return { items: [], sortedBy: "rules" };
-  const result = await run(env, {
+  const result = await run(env, budget, {
+    kind: "classify",
     mock: () => mockClassify(titles),
     request: () => askForJson({ system: CLASSIFY_SYSTEM, message: classifyMessage(titles), schema: CLASSIFY_SCHEMA, maxTokens: CLASSIFY_MAX_TOKENS }),
     validate: (raw) => validateClassification(raw, titles),
@@ -32,8 +44,9 @@ export async function classifyTitles(titles, env) {
   return result.error ? { items: [], sortedBy: "rules", error: result.error } : { items: result.value, sortedBy: "ai" };
 }
 
-export async function writeReport(stats, env) {
-  const result = await run(env, {
+export async function writeReport(stats, env, budget) {
+  const result = await run(env, budget, {
+    kind: "report",
     mock: () => mockReport(),
     request: () => askForJson({ system: REPORT_SYSTEM, message: reportMessage(stats), schema: REPORT_SCHEMA, maxTokens: REPORT_MAX_TOKENS }),
     validate: (raw) => validateReportTemplate(raw),

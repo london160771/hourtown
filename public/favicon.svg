@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hourtown">
+  <rect width="64" height="64" rx="14" fill="#16244f"/>
+  <circle cx="50" cy="13" r="2" fill="#ffd27a"/>
+  <circle cx="12" cy="20" r="1.2" fill="#eef1ff" opacity="0.8"/>
+  <circle cx="44" cy="25" r="1" fill="#eef1ff" opacity="0.7"/>
+  <path d="M8 43 L32 31 L56 43 L32 55 Z" fill="#a9d68e"/>
+  <path d="M8 43 L32 55 L32 61 L8 49 Z" fill="#b88d68"/>
+  <path d="M32 55 L56 43 L56 49 L32 61 Z" fill="#9a7455"/>
+  <path d="M41 46 L47 43 L53 46 L47 49 Z" fill="#2ee6d6"/>
+  <path d="M41 46 L47 49 L47 52 L41 49 Z" fill="#0f9f90"/>
+  <path d="M47 49 L53 46 L53 49 L47 52 Z" fill="#0b6b62"/>
+  <path d="M16 18 L26 23 L26 47 L16 42 Z" fill="#e8914a"/>
+  <path d="M26 23 L36 18 L36 42 L26 47 Z" fill="#c9733a"/>
+  <path d="M16 18 L26 13 L36 18 L26 23 Z" fill="#f4a259"/>
+  <g fill="#ffd27a">
+    <path d="M18 22 l2.4 1.2 v3 l-2.4 -1.2 Z M21.8 23.9 l2.4 1.2 v3 l-2.4 -1.2 Z"/>
+    <path d="M18 28.5 l2.4 1.2 v3 l-2.4 -1.2 Z M21.8 30.4 l2.4 1.2 v3 l-2.4 -1.2 Z"/>
+    <path d="M18 35 l2.4 1.2 v3 l-2.4 -1.2 Z M21.8 36.9 l2.4 1.2 v3 l-2.4 -1.2 Z"/>
+    <path d="M27.8 24.1 l2.4 -1.2 v3 l-2.4 1.2 Z M31.6 22.2 l2.4 -1.2 v3 l-2.4 1.2 Z"/>
+    <path d="M27.8 30.6 l2.4 -1.2 v3 l-2.4 1.2 Z M31.6 28.7 l2.4 -1.2 v3 l-2.4 1.2 Z"/>
+    <path d="M27.8 37.1 l2.4 -1.2 v3 l-2.4 1.2 Z M31.6 35.2 l2.4 -1.2 v3 l-2.4 1.2 Z"/>
+  </g>
+</svg>

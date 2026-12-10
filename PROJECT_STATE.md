@@ -10,9 +10,9 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 3 — AI Gateway
-- **Status:** Phases 0–2 done; Phase 2 merged to `main` (milestone 2)
-- **Next step:** Phase 3 — `/api/classify` + `/api/report` through AI Gateway, rate limits, UI labels
+- **Active phase:** Phase 5 — Netlify district
+- **Status:** Phases 0–4 done; Phase 4 merged to `main` (milestone 4)
+- **Next step:** M2 — owner creates the Netlify OAuth app
 - **Blocked by:** nothing (owner real-calendar check still welcome on the live site)
 
 ## 2. Phase tracker
@@ -23,8 +23,8 @@
 | M1 — Owner connects repo to Netlify | Done | 2026-12-10 | — | — |
 | 1 — Calendar core (Gate 0.1) | Done (fixtures); real export pending | 2026-12-10 | `a755206` | — |
 | 2 — The city | Done | 2026-12-10 | `356bd0d` | — |
-| 3 — AI Gateway (Gate 0.2) | Not started | | | A |
-| 4 — Database + sharing (Gate 0.3) | Not started | | | B |
+| 3 — AI Gateway (Gate 0.2) | Done | 2026-12-10 | `dfd243f`, `6bf6c37` | A done |
+| 4 — Database + sharing (Gate 0.3) | Done | 2026-12-10 | `e60f90c` | B done |
 | M2 — Owner creates Netlify OAuth app | Not started | | | — |
 | 5 — Netlify district (Gate 0.4) | Not started | | | — |
 | 6 — Polish + submission pack | Not started | | | C |
@@ -38,12 +38,16 @@ Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Full gate | `npm run verify` | Pass (exit 0) | 2026-12-10 |
-| Tests | `npm test` | 70 passed, 11 files | 2026-12-10 |
+| Tests | `npm test` | 102 passed, 17 files | 2026-12-10 |
 | Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-10 |
 | Build | `npm run build` | Pass (Vite 8.4.2) | 2026-12-10 |
 | Screenshots 1280 + 390 | `npm run shots` | 10 shots × 2 sizes (landing, sample Dec after build, Jan, card, list, no-WebGL, upload, fixture upload, multi-year upload, wrong file), checked by eye | 2026-12-10 |
 | Sample city totals (PRD §19) | `tests/sample-city.test.js` | Locked: 387 h meetings, 388 h focus, 38 cancelled, 16 travel days, 147 deploys | 2026-12-10 |
 | Live health | `curl https://hourtown.netlify.app/api/health` | `{"ok":true,"ai":true,"aiMock":false,"db":false}` | 2026-12-10 |
+| Live AI sorting | `curl -X POST …/api/classify` with 4 titles (dev deploy) | `sortedBy:"ai"`, labels without names ("1:1 with Sam" → "1:1 check-in") | 2026-12-10 |
+| Live AI report | `curl -X POST …/api/report` (production) | 3 of 4 AI templates passed validation; 1 failed and fell back to the labelled template | 2026-12-10 |
+| Live sharing (dev deploy) | `curl` POST/GET/DELETE `/api/cities` | Save → 12-char slug + key; open returns the summary; extra fields → `invalid_summary`; wrong key → `forbidden`; right key → `{ok:true}`, then `city_not_found`; `/c/*` sends `X-Robots-Tag: noindex` | 2026-12-10 |
+| Live rate limit | 70 bad requests to `/api/classify` in ~40 s (production) | 429 after ~10 per minute per IP; not seen on the `dev` branch deploy | 2026-12-10 |
 
 Test counts here are the only ones quoted in README and the submission.
 
@@ -72,25 +76,28 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 | Live URL | https://hourtown.netlify.app |
 | Sample city | https://hourtown.netlify.app/sample |
 | Example shared city | [ ] |
-| AI Gateway model in use | [ ] |
-| Database | [ ] |
+| AI Gateway model in use | `claude-haiku-5-5` (effort low) |
+| Database | Netlify Database (`cities`, `ai_usage`); `/api/health` `db: true` |
 
 ## 7. Gate 0 results (PRD §16)
 
 | Premise | Result | Evidence | Date |
 |---|---|---|---|
 | 1. Calendar parsing | Passed on fixtures | `tests/calendar-*.test.js`; real export still to try | 2026-12-10 |
-| 2. AI Gateway from a Function | — | | |
-| 3. Netlify Database | — | | |
+| 2. AI Gateway from a Function | Passed | Live `/api/classify` and `/api/report` return `sortedBy:"ai"` with zero config | 2026-12-10 |
+| 3. Netlify Database | Passed | Save/open/delete through a deployed Function on the `dev` deploy | 2026-12-10 |
 | 4. Netlify OAuth + CORS | — | | |
 
 ## 8. Known issues and limitations
 
-- `/api/health` returns `db: false` until Phase 4 connects Netlify Database.
-- No `/api/*` rate limits yet; they land with the first data endpoints (Phase 3, FR-SAFE-001).
-- With rules only, series labels are the event titles (trimmed to 40 chars), which can contain people's names. AI labels (Phase 3) and the share step (Phase 4) must handle this before a summary is saved.
+- Free-plan Database compute is about 0.8 credits per wake (sleeps after 5 idle minutes); each city build wakes it for the daily AI cap.
+- If the Database is down, AI is skipped (rules + template, labelled) and sharing shows "Couldn't save right now".
+- Rate limit on `/api/classify` only (Free plan allows 2 rules; the 2nd goes to `/api/cities` in Phase 4). `/api/report` relies on the daily AI cap (Phase 4, FR-SAFE-003).
+- Code rate limits were not enforced on the `dev` branch deploy in testing; they are on production.
+- When AI is unavailable, labels fall back to event titles, which can contain people's names. The share step (Phase 4) must handle this before a summary is saved.
+- The AI report sometimes fails validation (too long or a stray month); it then falls back to the labelled template.
 - Main JS bundle is ~1 MB (three.js); code-splitting is a Phase 6 performance task.
-- Uploaded cities live only in the tab (reload loses them) until sharing lands in Phase 4.
+- Unshared cities live only in the tab (reload loses them).
 - `npm run shots` needs Chromium; in this cloud container it is pre-installed. On another machine run `npx playwright install chromium` once.
 
 ## 9. Handoff notes
@@ -103,6 +110,10 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 ## 10. Build log
 
 Newest first. One line per phase or meaningful change.
+
+- **2026-12-10** — Phase 4 done: `/api/cities` (save/open/delete) on Netlify Database, strict summary validation (INV-2), daily AI cap, Share panel, `/c/:slug` read-only page with noindex, `/privacy`. Logo + favicon added. 102 tests pass. Checkpoint B done.
+
+- **2026-12-10** — Phase 3 done: `/api/classify` + `/api/report` via AI Gateway (`claude-haiku-5-5`), strict validation, rule/template fallbacks with labels, classify rate limit, size limits. 87 tests pass. Checkpoint A done. Merged to `main` (`22e258e`); live AI + rate limit checked.
 
 - **2026-12-10** — Phase 2 done: 3D city + UI + upload wired (rules only). 70 tests pass. Commit `356bd0d`. Merged to `main`.
 - **2026-12-10** — M1 done: live at https://hourtown.netlify.app, `/api/health` ok, AI Gateway env present.

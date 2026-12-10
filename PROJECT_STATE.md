@@ -21,8 +21,8 @@
 |---|---|---|---|---|
 | 0 — Foundation | Done | 2026-12-10 | `3d20cc8` | — |
 | M1 — Owner connects repo to Netlify | Done | 2026-12-10 | — | — |
-| 1 — Calendar core (Gate 0.1) | Done (fixtures); real export pending M1 | 2026-12-10 | see build log | — |
-| 2 — The city | Done | 2026-12-10 | see build log | — |
+| 1 — Calendar core (Gate 0.1) | Done (fixtures); real export pending | 2026-12-10 | `a755206` | — |
+| 2 — The city | Done | 2026-12-10 | `356bd0d` | — |
 | 3 — AI Gateway (Gate 0.2) | Not started | | | A |
 | 4 — Database + sharing (Gate 0.3) | Not started | | | B |
 | M2 — Owner creates Netlify OAuth app | Not started | | | — |
@@ -104,7 +104,7 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-10** — Phase 2 done: 3D city + UI + upload wired (rules only). 70 tests pass. Merged to `main`.
+- **2026-12-10** — Phase 2 done: 3D city + UI + upload wired (rules only). 70 tests pass. Commit `356bd0d`. Merged to `main`.
 - **2026-12-10** — M1 done: live at https://hourtown.netlify.app, `/api/health` ok, AI Gateway env present.
 - **2026-12-10** — Phase 1 done: calendar core + 7 hand-written fixtures + sample city. 58 tests pass. Gate 0.1 passed on fixtures.
 - **2026-12-10** — Phase 0 done: Vite + React scaffold, ESLint (flat, zero warnings), Vitest, `verify`, `shots`, `netlify.toml`, `/api/health`, tokens + `look.js`. 8 tests pass. Commit `3d20cc8`. Merged to `main` for M1.

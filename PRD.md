@@ -320,6 +320,10 @@ No extra endpoints beyond this table.
 | 2026-12-10 | AI model: the cheapest capable model in AI Gateway's current list (prefer a Gemini Flash-Lite-class model; check Netlify's per-model price table) | Credits; one small call per build |
 | 2026-12-10 | No API key: AI Gateway uses Netlify's provider keys; cost comes from Netlify credits | Owner has no provider key |
 | 2026-12-10 | Work on `dev`; merge to `main` only at ~6 milestones | Each production deploy costs 15 of 300 monthly credits |
+| 2026-12-10 | Branch deploys (`dev`) cost no credits | Evidence (Phase 0): Netlify "How credits work" docs — production deploys 15 credits each; "deploy previews, branch deploys … and failed deploys" are not metered by credits. https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/ |
+| 2026-12-10 | `/api/health` reports `ai: true` only when `NETLIFY_AI_GATEWAY_KEY` and `NETLIFY_AI_GATEWAY_URL` are set (or the test mock is on); it also reports `aiMock` | Evidence (Phase 0): AI Gateway overview docs — these two vars are always injected into supported runtimes once the project has had a production deploy. `db` stays `false` until Phase 4 wires the Database. |
+| 2026-12-10 | Shared helpers for functions live in `netlify/lib/`, not `netlify/functions/` | Every file in the functions directory becomes a function. |
+| 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. Branch deploys are not named, so Database checks should happen on the production site after the Phase 4 merge. |
 
 ---
 

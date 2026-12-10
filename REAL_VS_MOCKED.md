@@ -14,4 +14,4 @@ Stated plainly. Kept in line with PRD §17 and the UI.
 
 **Fallbacks:** if AI Gateway fails, events are sorted with simple rules and the UI says "Sorted with simple rules". If the Database fails, the city still shows but can't be shared yet.
 
-**Not built yet:** everything (build starts at Phase 0). This line is updated as phases land.
+**Not built yet:** everything except the placeholder landing and `/api/health` (Phase 0). This line is updated as phases land.

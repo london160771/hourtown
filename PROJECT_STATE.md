@@ -4,23 +4,23 @@
 > Update at the end of every phase. Only write what was verified — never what "should" work.
 > If this file and the repo disagree, the repo wins. Fix this file.
 
-**Last updated:** 2026-12-10 · **By:** Adesope (docs set up) · **Commit:** `[ ]`
+**Last updated:** 2026-12-10 · **By:** Claude (Phase 0) · **Commit:** see build log
 
 ---
 
 ## 1. Right now
 
-- **Active phase:** Phase 0 — Foundation (PRD §27)
-- **Status:** Not started
-- **Next step:** scaffold the Vite + React app and `npm run verify`
-- **Blocked by:** nothing
+- **Active phase:** M1 — owner connects the repo to Netlify (then Phase 1 — Calendar core)
+- **Status:** Phase 0 done and pushed; `dev` merged to `main` (milestone 1)
+- **Next step:** Phase 1 — fixtures, parser, recurrence expansion, series, rules, summary, sample city
+- **Blocked by:** owner — M1 (connect repo to Netlify; needed before any live check)
 
 ## 2. Phase tracker
 
 | Phase (PRD §27) | Status | Verified on | Commit | Review checkpoint |
 |---|---|---|---|---|
-| 0 — Foundation | Not started | | | — |
-| M1 — Owner connects repo to Netlify | Not started | | | — |
+| 0 — Foundation | Done | 2026-12-10 | see build log | — |
+| M1 — Owner connects repo to Netlify | Waiting on owner | | | — |
 | 1 — Calendar core (Gate 0.1) | Not started | | | — |
 | 2 — The city | Not started | | | — |
 | 3 — AI Gateway (Gate 0.2) | Not started | | | A |
@@ -37,11 +37,11 @@ Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate | `npm run verify` | — | |
-| Tests | `npm test` | — | |
-| Lint | `npm run lint` | — | |
-| Build | `npm run build` | — | |
-| Screenshots 1280 + 390 | `npm run shots` | — | |
+| Full gate | `npm run verify` | Pass (exit 0) | 2026-12-10 |
+| Tests | `npm test` | 8 passed, 2 files | 2026-12-10 |
+| Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-10 |
+| Build | `npm run build` | Pass (Vite 8.4.2) | 2026-12-10 |
+| Screenshots 1280 + 390 | `npm run shots` | landing at 1280×800 and 390×844, checked by eye | 2026-12-10 |
 | Sample city totals (PRD §19) | test | — | |
 | Live health | `curl <live>/api/health` | — | |
 
@@ -49,11 +49,16 @@ Test counts here are the only ones quoted in README and the submission.
 
 ## 4. What works (verified)
 
-- Nothing yet. Look prototype exists at `docs/prototype.html` (reference only, not app code).
+- Vite 8 + React 19 app with a placeholder landing (buttons disabled until Phase 2), prototype tokens in `src/styles/tokens.css`.
+- Prototype lighting and palette values copied into `src/city/look.js` (tested: 12 values per track, December = night).
+- `/api/health` Netlify Function (modern format) in `netlify/functions/health.mjs`; tested through its handler. Not yet checked live (needs M1).
+- `netlify.toml`: build `npm run build`, publish `dist`, functions `netlify/functions`, Node 22, SPA redirect.
+- `npm run shots` → Playwright (pinned 1.63.0) screenshots in `shots/` (PNG files are git-ignored).
+- Look prototype at `docs/prototype.html` (reference only).
 
 ## 5. Real vs mocked right now
 
-See `REAL_VS_MOCKED.md`. Short version: nothing built yet.
+See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/health` exist; no data yet.
 
 ## 6. Live proof
 
@@ -76,7 +81,9 @@ See `REAL_VS_MOCKED.md`. Short version: nothing built yet.
 
 ## 8. Known issues and limitations
 
-- None yet.
+- `/api/health` returns `db: false` until Phase 4 connects Netlify Database.
+- No `/api/*` rate limits yet; they land with the first data endpoints (Phase 3, FR-SAFE-001).
+- `npm run shots` needs Chromium; in this cloud container it is pre-installed. On another machine run `npx playwright install chromium` once.
 
 ## 9. Handoff notes
 
@@ -89,5 +96,6 @@ See `REAL_VS_MOCKED.md`. Short version: nothing built yet.
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-10** — Phase 0 done: Vite + React scaffold, ESLint (flat, zero warnings), Vitest, `verify`, `shots`, `netlify.toml`, `/api/health`, tokens + `look.js`. 8 tests pass. Merged to `main` for M1.
 - **2026-12-10** — Credits plan added: `dev` branch + milestone merges, rules-first AI, daily AI cap, no API key needed.
 - **2026-12-10** — Docs set up (PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED) and look prototype added.

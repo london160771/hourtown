@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light dark;
+  --panel: light-dark(rgba(255, 255, 255, 0.84), rgba(18, 22, 42, 0.82));
+  --ink: light-dark(#1b2036, #eef1ff);
+  --mute: light-dark(#566079, #aeb6d8);
+  --line: light-dark(rgba(27, 32, 54, 0.12), rgba(238, 241, 255, 0.15));
+  --soft: light-dark(rgba(27, 32, 54, 0.06), rgba(255, 255, 255, 0.08));
+  --teal: #0f9f90;
+  --teal-glow: #2ee6d6;
+  --sky-default: #cfe2f0;
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --shadow-panel: 0 12px 34px rgba(20, 30, 60, 0.14);
+  --blur-panel: 14px;
+  --gap: 16px;
+  --font: Nunito, system-ui, sans-serif;
+}

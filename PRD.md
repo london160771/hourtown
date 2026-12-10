@@ -305,7 +305,9 @@ No extra endpoints beyond this table.
 3. **Netlify Database (Phase 4):** a deployed Function can create the table and read/write rows on the free credit-based plan. *Fallback:* none — required.
 4. **Netlify OAuth from the browser (Phase 5):** implicit-flow token works and `api.netlify.com` allows browser (CORS) calls. *Fallback:* the user pastes a personal access token, kept in memory only, with a clear label.
 
-**Result:** [record PASSED / FAILED + date + raw evidence for each]
+**Result:**
+1. Calendar parsing — **PASSED on hand-written fixtures, 2026-12-10.** `ical.js` 2.2.1 expands RRULE (COUNT, UNTIL, BYDAY), RDATE, EXDATE, RECURRENCE-ID overrides, STATUS:CANCELLED, VTIMEZONE (incl. a DST change) and TZIDs without VTIMEZONE, with exact counts (`tests/calendar-*.test.js`). One pitfall found: `new ICAL.Event(component)` relates *every* RECURRENCE-ID event in the calendar to each master unless exceptions are passed explicitly; we group by UID and pass `{ exceptions, strictExceptions: true }`. Still to confirm with a real export from the owner (M1).
+2–4. Not checked yet.
 
 **Resolved decisions — do not re-litigate:**
 
@@ -323,6 +325,11 @@ No extra endpoints beyond this table.
 | 2026-12-10 | Branch deploys (`dev`) cost no credits | Evidence (Phase 0): Netlify "How credits work" docs — production deploys 15 credits each; "deploy previews, branch deploys … and failed deploys" are not metered by credits. https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/ |
 | 2026-12-10 | `/api/health` reports `ai: true` only when `NETLIFY_AI_GATEWAY_KEY` and `NETLIFY_AI_GATEWAY_URL` are set (or the test mock is on); it also reports `aiMock` | Evidence (Phase 0): AI Gateway overview docs — these two vars are always injected into supported runtimes once the project has had a production deploy. `db` stays `false` until Phase 4 wires the Database. |
 | 2026-12-10 | Shared helpers for functions live in `netlify/lib/`, not `netlify/functions/` | Every file in the functions directory becomes a function. |
+| 2026-12-10 | Travel days: a multi-day all-day event counts as travel/holiday days unless it is sorted as `meeting` or `focus`; a single-day all-day event counts only if sorted as `travel` (so birthdays and public holidays are not trips). A timed event longer than 12 h is treated like a multi-day event. Unclear titles default to `meeting` (timed), `travel` (multi-day) or `other` (single day). | FR-CAL-004 says "candidates"; this keeps the fixture rule (5-day event = 5 travel days, 0 meeting hours) and avoids counting holiday calendars as travel. |
+| 2026-12-10 | Time zones: VTIMEZONEs are registered first; a TZID with no VTIMEZONE is read with the browser's own IANA zone data; floating times use the viewer's zone. | Real exports (Outlook, hand-made) often skip VTIMEZONE. Fixture `no-vtimezone.ics` covers it. |
+| 2026-12-10 | Expansion window: Jan 1 of review year − 5 to Dec 31 of review year + 1, max 20,000 occurrences per event. Years outside it are not offered in the picker. | Bounded iteration (CLAUDE.md §8) while still listing nearby years (FR-YEAR-001). |
+| 2026-12-10 | Summary keeps the top 40 series by hours; month totals still count every event. Hours are stored to 2 decimals. | Keeps the saved summary small (≤ 256 KB) without changing any total. |
+| 2026-12-10 | The year picker defaults to 2026; if the file has no 2026 events it defaults to the latest year in the file. Choosing an empty year gives `no_events_2026`. | FR-YEAR-001 + error table §11. |
 | 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. Branch deploys are not named, so Database checks should happen on the production site after the Phase 4 merge. |
 
 ---

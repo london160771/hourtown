@@ -1,0 +1,29 @@
+import { MONTHS_FULL } from "../months.js";
+import { yearTotals } from "../summary/totals.js";
+
+export const FALLBACK_TEMPLATE =
+  "In {year}, your town grew {meetingHours} hours of meeting towers and {focusHours} hours of focus parks. {busiestMonth} was the busiest month on the calendar, and {cancelled} meetings fell to ruins along the way.";
+
+const PLACEHOLDER = /\{(\w+)\}/g;
+
+export function busiestMeetingMonth(summary) {
+  const hours = summary.months.map((m) => m.meetingHours);
+  return hours.indexOf(Math.max(...hours));
+}
+
+export function reportValues(summary) {
+  const totals = yearTotals(summary);
+  return {
+    year: summary.year,
+    meetingHours: Math.round(totals.meetingHours),
+    focusHours: Math.round(totals.focusHours),
+    cancelled: totals.cancelled,
+    travelDays: totals.travelDays,
+    deploys: totals.deploys,
+    busiestMonth: MONTHS_FULL[busiestMeetingMonth(summary)],
+  };
+}
+
+export function fillReport(template, values) {
+  return template.replace(PLACEHOLDER, (match, key) => (key in values ? String(values[key]) : match));
+}

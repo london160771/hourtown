@@ -1,6 +1,3 @@
-export const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-export const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
 export const SKY = ["#cddbe6", "#d2e0ea", "#c5dfe9", "#b9d9ea", "#afd3ea", "#a7cfe8", "#accfe4", "#bad4e2", "#ead2ae", "#e6b897", "#8a78aa", "#141a33"];
 export const SUN_COLOR = ["#fff1dc", "#fff4e2", "#fffaf0", "#ffffff", "#ffffff", "#ffffff", "#fffdf5", "#fff6e6", "#ffe2b8", "#ffc48f", "#f3a6a0", "#9fb4ff"];
 export const SUN_INTENSITY = [0.75, 0.8, 0.85, 0.9, 0.92, 0.95, 0.95, 0.9, 0.85, 0.8, 0.6, 0.32];

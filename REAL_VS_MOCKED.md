@@ -4,7 +4,7 @@ Stated plainly. Kept in line with PRD §17 and the UI.
 
 | Part | Real or mocked | Proof |
 |---|---|---|
-| Your city (from your `.ics`) | Real | [fixture tests + live upload — fill in when verified] |
+| Your city (from your `.ics`) | Real | Fixture tests `tests/calendar-*.test.js` (live upload: fill in when verified) |
 | Sample city | Made-up data, seeded, always labelled "Sample city — made-up data" | `src/data/sample-city.json` + totals test |
 | AI sorting of events | Real — Netlify AI Gateway | [live check — fill in] |
 | Mayor's report | Real — Netlify AI Gateway; numbers filled in by the app, not the AI | [test name — fill in] |
@@ -14,4 +14,4 @@ Stated plainly. Kept in line with PRD §17 and the UI.
 
 **Fallbacks:** if AI Gateway fails, events are sorted with simple rules and the UI says "Sorted with simple rules". If the Database fails, the city still shows but can't be shared yet.
 
-**Not built yet:** everything except the placeholder landing and `/api/health` (Phase 0). This line is updated as phases land.
+**Not built yet:** the city view, AI, sharing and the Netlify district. Built so far: landing placeholder, `/api/health`, the calendar core and the sample city data. This line is updated as phases land.

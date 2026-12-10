@@ -19,7 +19,7 @@
 
 | Phase (PRD §27) | Status | Verified on | Commit | Review checkpoint |
 |---|---|---|---|---|
-| 0 — Foundation | Done | 2026-12-10 | see build log | — |
+| 0 — Foundation | Done | 2026-12-10 | `3d20cc8` | — |
 | M1 — Owner connects repo to Netlify | Waiting on owner | | | — |
 | 1 — Calendar core (Gate 0.1) | Not started | | | — |
 | 2 — The city | Not started | | | — |
@@ -96,6 +96,6 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 
 Newest first. One line per phase or meaningful change.
 
-- **2026-12-10** — Phase 0 done: Vite + React scaffold, ESLint (flat, zero warnings), Vitest, `verify`, `shots`, `netlify.toml`, `/api/health`, tokens + `look.js`. 8 tests pass. Merged to `main` for M1.
+- **2026-12-10** — Phase 0 done: Vite + React scaffold, ESLint (flat, zero warnings), Vitest, `verify`, `shots`, `netlify.toml`, `/api/health`, tokens + `look.js`. 8 tests pass. Commit `3d20cc8`. Merged to `main` for M1.
 - **2026-12-10** — Credits plan added: `dev` branch + milestone merges, rules-first AI, daily AI cap, no API key needed.
 - **2026-12-10** — Docs set up (PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED) and look prototype added.

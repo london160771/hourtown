@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
+import { fakeCitiesApi, SHOT_SLUG } from "./shots-api.mjs";
 
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}`;
@@ -22,7 +23,15 @@ const SHOTS = [
   { name: "uploaded-fixture", path: "/", reduced: true, wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/recurring.ics") },
   { name: "upload-years", path: "/", wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/years.ics") },
   { name: "upload-not-calendar", path: "/", wait: SETTLE_MS, act: (page) => uploadFile(page, "package.json") },
+  { name: "share-done", path: "/", reduced: true, fakeApi: true, wait: SETTLE_MS, act: shareUpload },
+  { name: "shared-city", path: `/c/${SHOT_SLUG}`, reduced: true, fakeApi: true, wait: SETTLE_MS },
+  { name: "privacy", path: "/privacy", wait: SETTLE_MS },
 ];
+
+async function shareUpload(page) {
+  await uploadFile(page, "tests/fixtures/recurring.ics");
+  await page.getByRole("button", { name: "Share my city" }).click();
+}
 
 async function uploadFile(page, file) {
   await page.getByRole("button", { name: "Build my city" }).click();
@@ -66,6 +75,7 @@ async function capture() {
         const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
         page.on("pageerror", (error) => console.error(`page error on ${shot.name}: ${error.message}`));
         if (shot.reduced) await page.emulateMedia({ reducedMotion: "reduce" });
+        if (shot.fakeApi) await fakeCitiesApi(page);
         await page.goto(BASE + shot.path, { waitUntil: "networkidle" });
         await page.waitForTimeout(shot.wait);
         if (shot.act) {

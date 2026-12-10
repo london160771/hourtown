@@ -200,6 +200,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | `netlify_auth_failed` | OAuth error / denied | yes | Retry connect |
 | `forbidden` | wrong delete key | no | — |
 | `rate_limited` | too many requests from one IP | yes | Wait a minute |
+| `city_unavailable` | the Database can't be reached when opening or deleting a shared city | yes | Try again in a minute |
 | `bad_request` | wrong method, body too large or invalid input to an `/api/*` function | no | Fix the request |
 
 ---
@@ -343,6 +344,12 @@ No extra endpoints beyond this table.
 | 2026-12-10 | `/api/classify` also gets the biggest *clear* titles (after the unclear ones, still max 80) so AI can give them name-free labels; rule categories stay for titles the rules are sure about | Rule labels can still hold people's names ("1:1 with Sam"); the AI label hides them. Rules stay the source of truth for sure categories. |
 | 2026-12-10 | Summary gets `reportBy: "ai" \| "template"` so the UI can show "Short report (AI unavailable)" | FR-AI-002 needs the fallback labelled; the summary is the one source for the UI. |
 | 2026-12-10 | New error code `bad_request` for wrong method, too-large body or invalid input to `/api/*` | Every failure needs a stable code (CLAUDE.md §6). |
+| 2026-12-10 | Database: `@netlify/database` 2.0.4, `getDatabase().sql` tagged templates; SQL migrations in `netlify/database/migrations/` (`0001_create_cities.sql`, `0002_create_ai_usage.sql`). `/api/health` reports `db: true` when `NETLIFY_DB_URL` is set and does **not** query the database | Evidence (Phase 4): Netlify Database API, Migrations and Tooling docs. Billing docs: compute costs 10 credits per compute-unit hour; Free plan databases run at 1 unit and sleep after 5 idle minutes, so each wake costs about 0.8 credits (cap 48 units a month). A health ping would wake it for nothing. |
+| 2026-12-10 | `/api/cities` rate limit is 10 per 60 s per IP (not 5) | One function serves save, open and delete, and Netlify rate rules match by path, not method. 10 lets a viewer open and a creator delete without hitting save's limit early. |
+| 2026-12-10 | Daily AI cap: table `ai_usage(day, kind, count)`, 150 classify + 150 report calls a day (UTC). If the counter can't be read, AI is skipped (rules + template, labelled) | FR-SAFE-003; fail closed means no unbounded spend when the Database is down. |
+| 2026-12-10 | Shared slugs: 12 random characters from a 57-character alphabet without look-alikes (0/O, 1/l/I). Delete keys: 24 random bytes, stored only as a SHA-256 hash, checked in constant time | FR-SAFE-002 (≥ 10 random chars), FR-SHARE-003. |
+| 2026-12-10 | The sample city can't be shared (`sample: true` is rejected), and every summary is checked against the exact §14 shape (no extra keys at any level, size and type limits) in `src/core/summary/validate.js`, shared by browser and server | INV-2. |
+| 2026-12-10 | New error code `city_unavailable` (Database down when opening or deleting a city) | `city_not_found` isn't retryable; a Database outage is. |
 | 2026-12-10 | Phase 4 watch-out: Netlify Database migrations run "on every production deploy and deploy preview" | Evidence (Phase 0): Netlify Database overview docs. Branch deploys are not named, so Database checks should happen on the production site after the Phase 4 merge. |
 
 ---

@@ -55,3 +55,8 @@
 }
 .year-select { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
 .year-select select { min-height: 44px; padding: 0 10px; border-radius: var(--radius-control); border: 1px solid var(--line); background: var(--soft); font: inherit; color: inherit; }
+.share { margin-top: 12px; display: grid; gap: 8px; }
+.share-row { display: flex; gap: 8px; }
+.share-link { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); font: inherit; font-size: 14px; color: var(--ink); background: var(--soft); }
+.tag.notice { color: var(--ink); font-weight: 600; }
+.tag code { word-break: break-all; }

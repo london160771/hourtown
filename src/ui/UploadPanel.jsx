@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useCalendarUpload } from "./useCalendarUpload.js";
 import ExportHelp from "./ExportHelp.jsx";
-import { STEPS, DROP_PROMPT, PICK_FILE, ERROR_TEXT, UNKNOWN_ERROR, PRIVACY_LINE } from "../copy.js";
+import { STEPS, DROP_PROMPT, PICK_FILE, ERROR_TEXT, UNKNOWN_ERROR, PRIVACY_LINE, PRIVACY_LINK } from "../copy.js";
 
 const ACCEPT = ".ics,.zip,text/calendar,application/zip";
 
@@ -60,7 +60,7 @@ export default function UploadPanel({ onBuilt, onSample, onClose }) {
       )}
       {state.error && <ErrorBox error={state.error} onSample={onSample} />}
       <ExportHelp open={showHelp} onToggle={() => setHelpOpen((v) => !v)} />
-      <p className="privacy">{PRIVACY_LINE}</p>
+      <p className="privacy">{PRIVACY_LINE} <a href="/privacy">{PRIVACY_LINK}</a></p>
     </section>
   );
 }

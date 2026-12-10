@@ -13,3 +13,16 @@ export const MS_PER_DAY = 86400000;
 export const SUMMARY_VERSION = 1;
 export const CATEGORIES = ["meeting", "focus", "travel", "personal", "other"];
 export const TRAVEL_DAY_CATEGORIES = ["personal", "other"];
+export const SUMMARY_LIMITS = {
+  minYear: 2000,
+  maxYear: 2100,
+  maxMonthHours: 744,
+  maxMonthDays: 31,
+  maxSeriesHours: 8784,
+  maxMonthCancelled: 10000,
+  maxReportChars: 1200,
+  maxCreatedAtChars: 40,
+  maxSites: 6,
+  maxSiteNameChars: 63,
+  maxMonthDeploys: 100000,
+};

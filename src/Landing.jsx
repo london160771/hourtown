@@ -6,7 +6,7 @@ import { CITY_SIZE } from "./core/city/layout.js";
 import { LANDING_MONTH } from "./city/sceneConfig.js";
 import UploadPanel from "./ui/UploadPanel.jsx";
 import sample from "./data/sample-city.json";
-import { TAGLINE, FLOW, PRIVACY_LINE, SAMPLE_TAG } from "./copy.js";
+import { TAGLINE, FLOW, PRIVACY_LINE, PRIVACY_LINK, SAMPLE_TAG } from "./copy.js";
 
 function paintSky(color) {
   document.body.style.backgroundColor = `#${color.getHexString()}`;
@@ -40,7 +40,7 @@ export default function Landing({ navigate, onBuilt }) {
             <button type="button" className="btn primary" onClick={() => setUploading(true)}>Build my city</button>
             <button type="button" className="btn" onClick={() => navigate("/sample")}>See a sample city</button>
           </div>
-          <p className="privacy">{PRIVACY_LINE}</p>
+          <p className="privacy">{PRIVACY_LINE} <a href="/privacy">{PRIVACY_LINK}</a></p>
           {webgl && <p className="tag">Background: {SAMPLE_TAG.toLowerCase()}</p>}
         </section>
       )}

@@ -2,12 +2,13 @@ import { readJson, json, badRequest, errorResponse, RequestError } from "../lib/
 import { BODY_LIMITS } from "../lib/config.mjs";
 import { cleanStats } from "../lib/ai/validate.mjs";
 import { writeReport } from "../lib/ai/service.mjs";
+import { aiBudgetFor } from "../lib/db/budgetFor.mjs";
 
 export default async (req) => {
   try {
     const stats = cleanStats(await readJson(req, BODY_LIMITS.report));
     if (!stats) throw new RequestError(400, "invalid_stats");
-    return json(await writeReport(stats, process.env));
+    return json(await writeReport(stats, process.env, aiBudgetFor(process.env)));
   } catch (error) {
     if (error instanceof RequestError) return badRequest(error);
     console.error("report_failed", error);

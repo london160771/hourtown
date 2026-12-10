@@ -26,3 +26,40 @@ export const EXPORT_HELP = [
   { app: "Apple Calendar", steps: "On a Mac: select a calendar, then File → Export → Export….", href: "https://support.apple.com/guide/calendar/import-or-export-calendars-icl1023/mac" },
   { app: "Outlook", steps: "Outlook on the web: Settings → Calendar → Shared calendars → Publish a calendar, then download the ICS link.", href: "https://support.microsoft.com/en-us/office/share-your-calendar-in-outlook-on-the-web-7ecef8ae-139c-40d9-bae2-a23977ee58d5" },
 ];
+
+export const SHARE = {
+  button: "Share my city",
+  saving: "Saving…",
+  note: "Shared cities show the totals and building names, never your calendar. Check names in List view first.",
+  copy: "Copy link",
+  copied: "Copied",
+  remove: "Delete this city",
+  removed: "Your shared city was deleted.",
+  keyNotSaved: "This browser can't keep your delete key. Keep it somewhere safe:",
+  linkLabel: "Link to your city",
+};
+export const SHARED_TAG = "A shared city — read only";
+export const LOADING_CITY = "Opening the city…";
+export const SAVE_ERROR_TEXT = {
+  invalid_summary: "This city can't be shared.",
+  save_failed: "Couldn't save right now. Try again in a minute.",
+  rate_limited: "Too many tries — wait a minute.",
+  forbidden: "Only the person who shared this city can delete it.",
+  city_not_found: "This city doesn't exist or was deleted.",
+  city_unavailable: "Couldn't open this city right now. Try again in a minute.",
+};
+export const PRIVACY_LINK = "How privacy works";
+
+export const PRIVACY_PAGE = {
+  title: "Privacy",
+  intro: "Hourtown is built so your calendar stays yours. In plain words:",
+  points: [
+    { head: "Your calendar stays in your browser", body: "The file you drop is read on your device. The file itself, event times, attendees, locations and descriptions are never sent anywhere." },
+    { head: "Only short titles go to AI", body: "To sort events, up to 80 event titles (each cut to 80 characters) are sent to an AI model through Netlify AI Gateway. Hourtown doesn't store them. If AI is unavailable, simple rules sort them in your browser instead." },
+    { head: "Only totals go to the report", body: "The Mayor's report gets totals only, like hours of meetings and the busiest month. The app fills in every number itself." },
+    { head: "Nothing is saved unless you share", body: "Pressing Share saves only the city summary: monthly totals, up to 40 building names and types, and the report. No calendar data is saved." },
+    { head: "Shared links are unlisted", body: "Each link is random, hidden from search engines and not listed anywhere. Anyone who has the link can open it." },
+    { head: "You can delete it", body: "The browser you shared from keeps a delete key. Press Delete this city and it is removed straight away." },
+    { head: "No account, no tracking", body: "There are no accounts and no analytics. Your browser keeps only the delete keys of the cities you shared." },
+  ],
+};

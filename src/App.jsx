@@ -2,10 +2,15 @@ import { useCallback, useState } from "react";
 import Landing from "./Landing.jsx";
 import CityPage from "./pages/CityPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import SharedCity from "./pages/SharedCity.jsx";
+import Privacy from "./pages/Privacy.jsx";
 import YearSelect from "./ui/YearSelect.jsx";
+import SharePanel from "./ui/SharePanel.jsx";
 import { useRoute } from "./useRoute.js";
 import { buildCity } from "./services/buildCity.js";
 import sample from "./data/sample-city.json";
+
+const SHARED_PREFIX = "/c/";
 
 function HomeButton({ navigate, label, children }) {
   return (
@@ -34,6 +39,9 @@ export default function App() {
     [calendar],
   );
 
+  const sharedSlug = path.startsWith(SHARED_PREFIX) ? path.slice(SHARED_PREFIX.length) : null;
+  if (sharedSlug) return <SharedCity slug={sharedSlug} navigate={navigate} />;
+  if (path === "/privacy") return <Privacy navigate={navigate} />;
   if (path === "/") return <Landing navigate={navigate} onBuilt={built} />;
   if (path === "/sample") return <CityPage key="sample" summary={sample} actions={<HomeButton navigate={navigate} label="Build your own" />} />;
   if (path === "/city" && calendar) {
@@ -44,9 +52,12 @@ export default function App() {
         summary={summary}
         notice={notice}
         actions={
-          <HomeButton navigate={navigate} label="Start over">
-            <YearSelect years={years} year={summary.year} onYear={changeYear} />
-          </HomeButton>
+          <>
+            <HomeButton navigate={navigate} label="Start over">
+              <YearSelect years={years} year={summary.year} onYear={changeYear} />
+            </HomeButton>
+            <SharePanel key={summary.createdAt} summary={summary} />
+          </>
         }
       />
     );

@@ -6,11 +6,15 @@ export function aiMockEnabled(env) {
   return env.HOURTOWN_AI_MOCK === "1";
 }
 
+export function databaseConfigured(env) {
+  return Boolean(env.NETLIFY_DB_URL);
+}
+
 export function healthStatus(env) {
   return {
     ok: true,
     ai: aiGatewayConfigured(env) || aiMockEnabled(env),
     aiMock: aiMockEnabled(env),
-    db: false,
+    db: databaseConfigured(env),
   };
 }

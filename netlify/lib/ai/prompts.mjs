@@ -44,6 +44,10 @@ export function classifyMessage(titles) {
   return `Titles (JSON array):\n${JSON.stringify(titles)}`;
 }
 
+function withoutMonthNames(stats) {
+  return Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, typeof value === "string" ? `{${key}}` : value]));
+}
+
 export function reportMessage(stats) {
-  return `This year's numbers, for your understanding only (write placeholders, never these values):\n${JSON.stringify(stats)}`;
+  return `This year's numbers, for your understanding only (write placeholders, never these values):\n${JSON.stringify(withoutMonthNames(stats))}`;
 }

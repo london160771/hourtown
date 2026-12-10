@@ -2,6 +2,7 @@ import { CATEGORIES } from "../../../src/core/config.js";
 import { MAX_LABEL_CHARS, MAX_REPORT_WORDS } from "../config.mjs";
 import { MAX_AI_TITLES as MAX_TITLES, MAX_AI_TITLE_CHARS as MAX_TITLE_CHARS } from "../../../src/core/classify/limits.js";
 import { REPORT_PLACEHOLDERS } from "../../../src/core/report/template.js";
+import { MONTHS_FULL } from "../../../src/core/months.js";
 
 export class InvalidAiOutput extends Error {
   constructor(message) {
@@ -34,11 +35,14 @@ export function validateClassification(raw, titles) {
 
 const PLACEHOLDER = /\{(\w+)\}/g;
 const DIGIT = /\p{Nd}/u;
+const MONTH_NAME = new RegExp(`\\b(${MONTHS_FULL.join("|")})\\b`);
 
 export function validateReportTemplate(raw) {
   const template = typeof raw?.template === "string" ? raw.template.trim() : "";
   if (!template) throw new InvalidAiOutput("template missing");
-  if (DIGIT.test(template.replace(PLACEHOLDER, ""))) throw new InvalidAiOutput("digits outside placeholders");
+  const freeText = template.replace(PLACEHOLDER, "");
+  if (DIGIT.test(freeText)) throw new InvalidAiOutput("digits outside placeholders");
+  if (MONTH_NAME.test(freeText)) throw new InvalidAiOutput("month outside placeholders");
   const names = [...template.matchAll(PLACEHOLDER)].map((m) => m[1]);
   if (!names.every((name) => REPORT_PLACEHOLDERS.includes(name))) throw new InvalidAiOutput("unknown placeholder");
   if (template.split(/\s+/).length > MAX_REPORT_WORDS) throw new InvalidAiOutput("too long");

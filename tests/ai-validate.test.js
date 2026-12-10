@@ -27,6 +27,7 @@ describe("AI output validation (PRD FR-AI-001, FR-AI-002)", () => {
     expect(() => validateReportTemplate({ template: "You had {secretNumber} meetings." })).toThrow(InvalidAiOutput);
     expect(() => validateReportTemplate({ template: "word ".repeat(91) })).toThrow(InvalidAiOutput);
     expect(() => validateReportTemplate({})).toThrow(InvalidAiOutput);
+    expect(() => validateReportTemplate({ template: "October bustled brightest, with {meetingHours} hours." })).toThrow(InvalidAiOutput);
   });
 
   it("limits titles to 80 strings of at most 80 chars and removes duplicates", () => {

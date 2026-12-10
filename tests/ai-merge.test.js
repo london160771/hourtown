@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { titlesForAi, applyAiItems, aiTitle } from "../src/core/classify/merge.js";
 import { fillReport, reportValues, FALLBACK_TEMPLATE } from "../src/core/report/template.js";
 import sample from "../src/data/sample-city.json";
+import { reportMessage } from "../netlify/lib/ai/prompts.mjs";
 
 function series(key, title, hours) {
   return { key, title, occurrences: [{ hours, days: [], cancelled: false }] };
@@ -41,6 +42,10 @@ describe("AI merge (PRD FR-AI-001, INV-2)", () => {
 
   it("keeps rule results when the AI returns nothing", () => {
     expect(applyAiItems(list, classes, [])).toEqual(classes);
+  });
+
+  it("never shows month names to the model", () => {
+    expect(reportMessage({ busiestMonth: "October", meetingHours: 3 })).not.toContain("October");
   });
 
   it("fills every number in the report from the summary", () => {

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { deleteCity, forgetDeleteKey, rememberDeleteKey, saveCity, shareUrl } from "../services/cities.js";
-import { SHARE, SAVE_ERROR_TEXT } from "../copy.js";
+import { SHARE, SAVE_ERROR_TEXT, NETLIFY_TEXT } from "../copy.js";
 
 function errorText(error) {
   return SAVE_ERROR_TEXT[error?.code] ?? SAVE_ERROR_TEXT.save_failed;
 }
 
-export default function SharePanel({ summary }) {
+export default function SharePanel({ summary, includeDistrict, onIncludeDistrict }) {
   const [state, setState] = useState({ status: "idle" });
   const [copied, setCopied] = useState(false);
 
@@ -46,6 +46,11 @@ export default function SharePanel({ summary }) {
           {state.status === "saving" ? SHARE.saving : SHARE.button}
         </button>
         <p className="tag">{SHARE.note}</p>
+        {includeDistrict !== null && (
+          <label className="tag check">
+            <input type="checkbox" checked={includeDistrict} onChange={(e) => onIncludeDistrict(e.target.checked)} /> {NETLIFY_TEXT.includeInShare}
+          </label>
+        )}
         {state.error && <p className="tag notice" role="alert">{state.error}</p>}
         {state.message && <p className="tag" role="status">{state.message}</p>}
       </div>

@@ -60,6 +60,26 @@ export const PRIVACY_PAGE = {
     { head: "Nothing is saved unless you share", body: "Pressing Share saves only the city summary: monthly totals, up to 40 building names and types, and the report. No calendar data is saved." },
     { head: "Shared links are unlisted", body: "Each link is random, hidden from search engines and not listed anywhere. Anyone who has the link can open it." },
     { head: "You can delete it", body: "The browser you shared from keeps a delete key. Press Delete this city and it is removed straight away." },
+    { head: "Netlify is optional and read-only", body: "If you connect Netlify, your browser reads your sites and production deploys straight from Netlify. The token stays in this tab, is never sent to Hourtown's server and is forgotten when you reload. A shared city includes site names and deploy counts only if you leave that box ticked." },
     { head: "No account, no tracking", body: "There are no accounts and no analytics. Your browser keeps only the delete keys of the cities you shared." },
   ],
+};
+
+export const NETLIFY_TEXT = {
+  connect: "Connect Netlify",
+  connecting: "Counting your deploys…",
+  connected: "Netlify district from your production deploys.",
+  why: "Read-only. Your Netlify token stays in this tab and is forgotten when you reload.",
+  tokenToggle: "Or paste a personal access token",
+  tokenLabel: "Netlify personal access token",
+  tokenUse: "Use token",
+  includeInShare: "Include my Netlify district when sharing",
+  callback: "Connecting Netlify… you can close this window.",
+  failed: {
+    not_configured: "Netlify sign-in isn't set up on this site yet. Paste a personal access token instead.",
+    popup_blocked: "Your browser blocked the sign-in window. Allow pop-ups, or paste a personal access token.",
+    closed: "The sign-in window was closed before connecting.",
+    denied: "Netlify didn't connect. Try again.",
+    default: "Couldn't read your Netlify deploys. Try again.",
+  },
 };

@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
-import { fakeCitiesApi, SHOT_SLUG } from "./shots-api.mjs";
+import { fakeCitiesApi, fakeNetlifyApi, SHOT_SLUG } from "./shots-api.mjs";
 
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}`;
@@ -26,7 +26,15 @@ const SHOTS = [
   { name: "share-done", path: "/", reduced: true, fakeApi: true, wait: SETTLE_MS, act: shareUpload },
   { name: "shared-city", path: `/c/${SHOT_SLUG}`, reduced: true, fakeApi: true, wait: SETTLE_MS },
   { name: "privacy", path: "/privacy", wait: SETTLE_MS },
+  { name: "netlify-connected", path: "/", reduced: true, fakeApi: true, wait: SETTLE_MS, act: connectWithToken },
 ];
+
+async function connectWithToken(page) {
+  await uploadFile(page, "tests/fixtures/recurring.ics");
+  await page.getByRole("button", { name: "Or paste a personal access token" }).click();
+  await page.getByLabel("Netlify personal access token").fill("shot-token");
+  await page.getByRole("button", { name: "Use token" }).click();
+}
 
 async function shareUpload(page) {
   await uploadFile(page, "tests/fixtures/recurring.ics");
@@ -76,6 +84,7 @@ async function capture() {
         page.on("pageerror", (error) => console.error(`page error on ${shot.name}: ${error.message}`));
         if (shot.reduced) await page.emulateMedia({ reducedMotion: "reduce" });
         if (shot.fakeApi) await fakeCitiesApi(page);
+        if (shot.fakeApi) await fakeNetlifyApi(page);
         await page.goto(BASE + shot.path, { waitUntil: "networkidle" });
         await page.waitForTimeout(shot.wait);
         if (shot.act) {

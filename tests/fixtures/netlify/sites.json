@@ -1,0 +1,5 @@
+[
+  { "id": "site-a", "name": "garden-notes", "updated_at": "2026-11-20T10:00:00Z", "published_deploy": { "published_at": "2026-11-20T10:00:00Z" } },
+  { "id": "site-b", "name": "recipe-box", "updated_at": "2026-03-02T08:00:00Z", "published_deploy": { "published_at": "2026-03-02T08:00:00Z" } },
+  { "id": "site-c", "name": "old-portfolio", "updated_at": "2024-05-01T08:00:00Z", "published_deploy": { "published_at": "2024-05-01T08:00:00Z" } }
+]

@@ -11,9 +11,9 @@
 ## 1. Right now
 
 - **Active phase:** Phase 5 — Netlify district
-- **Status:** Phases 0–4 done; Phase 4 merged to `main` (milestone 4)
-- **Next step:** M2 — owner creates the Netlify OAuth app
-- **Blocked by:** nothing (owner real-calendar check still welcome on the live site)
+- **Status:** Phases 0–4 done (Phase 4 merged to `main`, `99c369b`). Phase 5 code done on `dev` (`8d74528`); live OAuth check pending
+- **Next step:** after M2, merge Phase 5 to `main` and test sign-in with the owner's account
+- **Blocked by:** owner — M2 (create the Netlify OAuth app, add `VITE_NETLIFY_CLIENT_ID`)
 
 ## 2. Phase tracker
 
@@ -25,8 +25,8 @@
 | 2 — The city | Done | 2026-12-10 | `356bd0d` | — |
 | 3 — AI Gateway (Gate 0.2) | Done | 2026-12-10 | `dfd243f`, `6bf6c37` | A done |
 | 4 — Database + sharing (Gate 0.3) | Done | 2026-12-10 | `e60f90c` | B done |
-| M2 — Owner creates Netlify OAuth app | Not started | | | — |
-| 5 — Netlify district (Gate 0.4) | Not started | | | — |
+| M2 — Owner creates Netlify OAuth app | Asked 2026-12-10 | | | — |
+| 5 — Netlify district (Gate 0.4) | Built on `dev`; live check waits for M2 | 2026-12-10 | `8d74528` | — |
 | 6 — Polish + submission pack | Not started | | | C |
 | M3 — Owner submits | Not started | | | — |
 | 7 — P1 extras | Not started | | | — |
@@ -38,7 +38,7 @@ Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Full gate | `npm run verify` | Pass (exit 0) | 2026-12-10 |
-| Tests | `npm test` | 102 passed, 17 files | 2026-12-10 |
+| Tests | `npm test` | 109 passed, 18 files | 2026-12-10 |
 | Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-10 |
 | Build | `npm run build` | Pass (Vite 8.4.2) | 2026-12-10 |
 | Screenshots 1280 + 390 | `npm run shots` | 10 shots × 2 sizes (landing, sample Dec after build, Jan, card, list, no-WebGL, upload, fixture upload, multi-year upload, wrong file), checked by eye | 2026-12-10 |
@@ -86,7 +86,7 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 | 1. Calendar parsing | Passed on fixtures | `tests/calendar-*.test.js`; real export still to try | 2026-12-10 |
 | 2. AI Gateway from a Function | Passed | Live `/api/classify` and `/api/report` return `sortedBy:"ai"` with zero config | 2026-12-10 |
 | 3. Netlify Database | Passed | Save/open/delete through a deployed Function on the `dev` deploy | 2026-12-10 |
-| 4. Netlify OAuth + CORS | — | | |
+| 4. Netlify OAuth + CORS | CORS passed; OAuth pending M2 | Preflight returns `access-control-allow-origin: *` | 2026-12-10 |
 
 ## 8. Known issues and limitations
 
@@ -110,6 +110,8 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 ## 10. Build log
 
 Newest first. One line per phase or meaningful change.
+
+- **2026-12-10** — Phase 5 built on `dev`: popup OAuth + token fallback (memory only), deploy counting, district, include-in-share toggle, privacy text. 109 tests pass. Waiting on M2 for the live check.
 
 - **2026-12-10** — Phase 4 done: `/api/cities` (save/open/delete) on Netlify Database, strict summary validation (INV-2), daily AI cap, Share panel, `/c/:slug` read-only page with noindex, `/privacy`. Logo + favicon added. 102 tests pass. Checkpoint B done.
 

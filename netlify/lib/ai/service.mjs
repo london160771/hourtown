@@ -7,8 +7,8 @@ import { askForJson } from "./model.mjs";
 import { FALLBACK_TEMPLATE } from "../../../src/core/report/template.js";
 import { errorBody } from "../http.mjs";
 
-function unavailable(reason) {
-  return errorBody("ai_unavailable", { reason });
+function unavailable(reason, upstreamStatus) {
+  return errorBody("ai_unavailable", Number.isInteger(upstreamStatus) ? { reason, upstreamStatus } : { reason });
 }
 
 async function withinBudget(budget, kind) {
@@ -29,7 +29,7 @@ async function run(env, budget, { kind, mock, request, validate }) {
     return { value: validate(await request()), sortedBy: "ai" };
   } catch (cause) {
     console.error("ai_unavailable", cause?.name, cause?.message);
-    return { error: unavailable(cause?.name === "InvalidAiOutput" ? "invalid_output" : "request_failed") };
+    return { error: unavailable(cause?.name === "InvalidAiOutput" ? "invalid_output" : "request_failed", cause?.status) };
   }
 }
 

@@ -376,6 +376,7 @@ No extra endpoints beyond this table.
 | Mayor's report | Real (AI Gateway) | If fallback: "Short report (AI unavailable)" |
 | Netlify district | Real (user's own Netlify data) | "Not connected" state if absent |
 | Shared cities | Real (Netlify Database) | — |
+| Year tour, postcard, compare | Real (read from the summary) | Sample postcard carries the sample label; compare shows each city's sort label |
 | Tests / local dev AI | Mocked (`HOURTOWN_AI_MOCK=1`) | Never enabled in production; `/api/health` reports it |
 
 ---
@@ -422,7 +423,7 @@ Each case must be handled live with a clear message:
 
 1. **Landing `/`** — hero over a slowly turning sample city; **Build my city** and **See a sample city**; one line on privacy.
 2. **Upload** (panel on `/`) — drop zone, how-to-export help, progress steps (Reading → Sorting → Building).
-3. **City `/city`, `/sample`, `/c/:slug`, `/compare/:a/:b`** — the 3D city (look = `docs/prototype.html`): title card with stats + insight + report, City/List toggle, month timeline, building card, Connect Netlify, Share.
+3. **City `/city`, `/sample`, `/c/:slug`, `/compare/:a/:b`** — the 3D city (look = `docs/prototype.html`): title card with stats + insight + report, City/List toggle, month timeline, building card, Tour the year, Postcard PNG, Connect Netlify, Share, Compare (two cities, one timeline).
 4. **Privacy `/privacy`** — plain-words privacy page (FR-PRIV-001).
 5. **Not found / error** states inside the same layout.
 
@@ -430,20 +431,20 @@ Each case must be handled live with a clear message:
 
 ## 22. Launch clip (optional, for X)
 
-Not required by the submission form. If time allows, record a 30–45 s screen clip: sample city builds Jan → Dec → tap tower → December night. Record the moment Phase 2 works.
+Not required by the submission form. If time allows, record a 30–45 s screen clip: sample city builds Jan → Dec → Tour the year (month captions → Mayor's report) → postcard. Record the moment Phase 2 works.
 
 ---
 
 ## 23. Judge experience
 
 - **First 10 s:** landing shows the city; one click on **See a sample city** → it builds Jan → Dec.
-- **First 60 s:** tap a tower, drag the slider back to summer, open the list view, see the Netlify district and the Mayor's report.
-- **First 5 min:** upload their own calendar, connect their own Netlify, share their city.
+- **First 60 s:** tap a tower, press **Tour the year** (ends on the Mayor's report), download a postcard, open the list view.
+- **First 5 min:** upload their own calendar, connect their own Netlify, share their city, compare it with another.
 
 **60-second judge path (goes in README):**
 1. Open the live site → **See a sample city**.
 2. Watch the year build, then tap the tallest tower.
-3. Drag the slider to June, then back to December.
+3. Press **Tour the year**, then **Postcard PNG**.
 4. Press **Build my city** and drop your own calendar export.
 
 ---
@@ -454,9 +455,9 @@ Judging: creativity, use of the Netlify primitive, polish — equal weight.
 
 | Criterion | Evidence |
 |---|---|
-| Creativity | A year as an explorable city; time vs shipping side by side; December night |
+| Creativity | A year as an explorable city; time vs shipping side by side; December night; guided year tour; compare two cities |
 | Use of the primitive | §15 table; AI sorting visible ("Sorted by AI"); Mayor's report; share links from Database |
-| Polish | Lighting by month, build animation, camera easing, mobile, list view, failure lab (§18) |
+| Polish | Lighting by month, build animation, camera easing, year tour, postcard, mobile, list view, failure lab (§18) |
 
 ---
 

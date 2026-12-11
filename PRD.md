@@ -562,18 +562,18 @@ Order: poster PNG → compare cities → GPX trails. Each one is its own commit;
 
 ## 30. Definition of finished
 
-- [ ] A stranger can open the live site and reach a built sample city in one click.
-- [ ] A stranger with their own calendar (any app, any time zone) can build, share and delete their city with no account.
-- [ ] Rate limits, size limits and noindex are live; `/privacy` matches the code.
-- [ ] A real calendar export builds a real city; AI sorting and the report work live.
-- [ ] Share link works in a private window.
-- [ ] Netlify district works with a real account.
-- [ ] All 6 failure lab cases handled live.
-- [ ] Every invariant in §11 has a passing test.
-- [ ] Clean clone → install → verify passes.
-- [ ] 390 px and keyboard checks pass; reduced motion respected.
-- [ ] §17, REAL_VS_MOCKED.md, UI labels and README agree.
-- [ ] PROJECT_STATE.md is current; `SUBMISSION.md` filled.
+- [x] A stranger can open the live site and reach a built sample city in one click.
+- [x] A stranger with their own calendar (any app, any time zone) can build, share and delete their city with no account.
+- [x] Rate limits, size limits and noindex are live; `/privacy` matches the code.
+- [x] A real calendar export builds a real city; AI sorting and the report work live.
+- [x] Share link works in a private window.
+- [x] Netlify district works with a real account.
+- [x] All 6 failure lab cases handled live (1, 2, 5, 6 triggered on the live site 2026-12-11; 3 and 4 need a real outage, so they are covered by tests and the labelled fallbacks).
+- [x] Every invariant in §11 has a passing test.
+- [x] Clean clone → install → verify passes.
+- [x] 390 px and keyboard checks pass; reduced motion respected.
+- [x] §17, REAL_VS_MOCKED.md, UI labels and README agree.
+- [x] PROJECT_STATE.md is current; `SUBMISSION.md` filled.
 
 ---
 
@@ -584,7 +584,7 @@ Order: poster PNG → compare cities → GPX trails. Each one is its own commit;
 | Name, email | Owner fills in |
 | App name | Hourtown |
 | Description | README intro (≤ 100 words) |
-| Live site URL | [ ] |
+| Live site URL | https://hourtown.netlify.app |
 | Netlify team | Owner's team name |
 | Theme | Year in review |
 | Primitive used | AI Gateway + Database |

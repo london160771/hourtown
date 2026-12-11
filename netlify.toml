@@ -18,3 +18,8 @@
   for = "/c/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/compare/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -19,6 +19,7 @@ export const CAMERA = {
 export const GROWTH = { ease: 5, visibleAbove: 0.01, pickableAbove: 0.3 };
 export const LOOK_FOLLOW = 2.5;
 export const PLAY = { stepMs: 800, startDelayMs: 500 };
+export const TOUR = { stepMs: 2600, finaleMs: 9000, zoomIn: 1.7 };
 export const TOWER_FLOOR = 1.1;
 export const GROUND_Y = 0.3;
 export const SHADOW = { desktop: 2048, phone: 1024, extent: 45, near: 1, far: 220, bias: -0.0006, phoneWidth: 700 };

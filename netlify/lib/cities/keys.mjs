@@ -20,8 +20,4 @@ export function keyMatches(key, storedHash) {
   return given.length === stored.length && timingSafeEqual(given, stored);
 }
 
-const SLUG_PATTERN = new RegExp(`^[${SLUG_ALPHABET}]{${SLUG_LENGTH}}$`);
-
-export function isSlug(value) {
-  return typeof value === "string" && SLUG_PATTERN.test(value);
-}
+export { isSlug } from "../../../src/core/share/slug.js";

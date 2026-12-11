@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
-import { fakeCitiesApi, fakeNetlifyApi, SHOT_SLUG } from "./shots-api.mjs";
+import { fakeCitiesApi, fakeNetlifyApi, SHOT_SLUG, SHOT_SLUG_B } from "./shots-api.mjs";
 
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}`;
@@ -27,8 +27,39 @@ const SHOTS = [
   { name: "share-done", path: "/", reduced: true, fakeApi: true, wait: SETTLE_MS, act: shareUpload },
   { name: "shared-city", path: `/c/${SHOT_SLUG}`, reduced: true, fakeApi: true, wait: SETTLE_MS },
   { name: "privacy", path: "/privacy", wait: SETTLE_MS },
+  { name: "tour", path: "/sample", wait: SETTLE_MS, act: startTour },
+  { name: "tour-finale", path: "/sample", reduced: true, wait: SETTLE_MS, act: tourToFinale },
+  { name: "postcard", path: "/sample", reduced: true, wait: SETTLE_MS, act: savePostcard },
+  { name: "compare", path: `/compare/${SHOT_SLUG}/${SHOT_SLUG_B}`, reduced: true, fakeApi: true, wait: SETTLE_MS },
+  { name: "compare-form", path: `/c/${SHOT_SLUG}`, reduced: true, fakeApi: true, wait: SETTLE_MS, act: openCompareForm },
   { name: "netlify-connected", path: "/", reduced: true, fakeApi: true, wait: SETTLE_MS, act: connectWithToken },
 ];
+
+const TOUR_MONTHS_SHOWN = 3;
+const TOUR_STEP_MS = 2600;
+const TOUR_FINALE_STEPS = 12;
+
+async function startTour(page) {
+  await page.getByRole("button", { name: "Tour the year" }).click();
+  await page.waitForTimeout(TOUR_STEP_MS * TOUR_MONTHS_SHOWN);
+}
+
+async function tourToFinale(page) {
+  await page.getByRole("button", { name: "Tour the year" }).click();
+  await page.waitForTimeout(TOUR_STEP_MS * TOUR_FINALE_STEPS);
+}
+
+async function savePostcard(page, viewport) {
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Postcard PNG" }).click();
+  await (await download).saveAs(`shots/postcard-file-${viewport.width}x${viewport.height}.png`);
+}
+
+async function openCompareForm(page) {
+  await page.getByRole("button", { name: "Compare with another city" }).click();
+  await page.getByLabel("Paste a shared city link").fill("not a link");
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+}
 
 async function connectWithToken(page) {
   await uploadFile(page, "tests/fixtures/recurring.ics");

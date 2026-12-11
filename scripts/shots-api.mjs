@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 export const SHOT_SLUG = "Abcdefgh2345";
+export const SHOT_SLUG_B = "Zyxwvuts6789";
 
 async function sharedSummary() {
   const sample = JSON.parse(await readFile("src/data/sample-city.json", "utf8"));
@@ -11,6 +12,7 @@ export async function fakeCitiesApi(page) {
   const summary = await sharedSummary();
   await page.route("**/api/cities", (route) => route.fulfill({ status: 201, json: { slug: SHOT_SLUG, deleteKey: "shot-delete-key" } }));
   await page.route(`**/api/cities/${SHOT_SLUG}`, (route) => route.fulfill({ json: { summary } }));
+  await page.route(`**/api/cities/${SHOT_SLUG_B}`, (route) => route.fulfill({ json: { summary: { ...summary, netlify: null, sortedBy: "rules", months: [...summary.months].reverse() } } }));
 }
 
 async function fixture(name) {

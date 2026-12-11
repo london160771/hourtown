@@ -34,7 +34,7 @@ export default function OwnCity({ calendar, setCalendar, navigate }) {
             <YearSelect years={years} year={summary.year} onYear={changeYear} />
           </div>
           <ConnectNetlify status={netlify.status} error={netlify.error} onConnect={() => netlify.connect(summary.year)} onToken={(token) => netlify.connectWithToken(token, summary.year)} />
-          <SharePanel key={summary.createdAt} summary={shared} includeDistrict={summary.netlify ? includeDistrict : null} onIncludeDistrict={setIncludeDistrict} />
+          <SharePanel key={summary.createdAt} summary={shared} includeDistrict={summary.netlify ? includeDistrict : null} onIncludeDistrict={setIncludeDistrict} navigate={navigate} />
         </>
       }
     />

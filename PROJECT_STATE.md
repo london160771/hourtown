@@ -115,6 +115,8 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 
 Newest first. One line per phase or meaningful change.
 
+- **2026-12-11** — City polish on a branch (not merged): houses for personal/other plans so light calendars look lived-in, taller Netlify towers with crowns, podiums and antennas, rooftop caps on towers, sidewalks and road markings. `npm run verify` passes (116 tests, 19 files). New shot `uploaded-light` from `tests/fixtures/light.ics`; `SHOTS_ONLY=a,b npm run shots` runs a subset.
+
 - **2026-12-11** — Phase 6 done: 3D code split out (first load 1.29 MB → 358 KB), district label for shared cities, keyboard focus on selects, README/REAL_VS_MOCKED final, `SUBMISSION.md`. Clean-clone verify passes; failure lab checked live. Merged to `main` (`3e49aa7`).
 
 - **2026-12-11** — Phase 5 live (`b7fe689`): owner's OAuth sign-in worked (5 deploys). Real-calendar check found two issues, fixed on `dev` (`43c213d`): sparse calendars built no towers (3 h rule removed), report hours rounded differently from cards.

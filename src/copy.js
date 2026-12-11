@@ -1,7 +1,7 @@
 export const TAGLINE = "Your year in time, built as a tiny city you can explore.";
 export const FLOW = ["Drop your calendar", "Your city builds", "Tap a tower", "See the real hours", "Share your city"];
 export const PRIVACY_LINE = "Your calendar is read in your browser and never stored.";
-export const CITY_SUB = "Meetings are towers, focus time is parks, cancelled meetings are ruins, time away is a beach, shipped sites glow teal.";
+export const CITY_SUB = "Meetings are towers, other plans are houses, focus time is parks, cancelled meetings are ruins, time away is a beach, shipped sites glow teal.";
 export const SAMPLE_TAG = "Sample city — made-up data";
 export const RULES_TAG = "Sorted with simple rules";
 export const AI_TAG = "Sorted by AI";

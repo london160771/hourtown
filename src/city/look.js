@@ -38,6 +38,13 @@ export const PALETTE = {
   cars: ["#ef6461", "#3d7dd8", "#f2b134", "#ffffff", "#4fae6a"],
   towers: ["#f4a259", "#8cb8e8", "#e88ca5", "#b3a1ea", "#f2cf63", "#78cdb0"],
   sites: ["#2ec4b6", "#5fe0d2", "#23aecb", "#47b7f0"],
+  houseWalls: ["#f6e7cf", "#f3d9c4", "#e9eef2", "#f7e3a8", "#e4efe0"],
+  houseRoofs: ["#d9654b", "#b9573f", "#5b6f8f", "#8a5a44", "#c77d4a"],
+  rooftop: "#6b7186",
+  sitePodium: "#1d5b55",
+  antenna: "#d7f7f3",
+  sidewalk: "#d9d4c7",
+  roadMark: "#f3efe2",
 };
 
 const LAST_MONTH = 11;

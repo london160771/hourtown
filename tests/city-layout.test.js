@@ -2,10 +2,17 @@ import { describe, it, expect } from "vitest";
 import sample from "../src/data/sample-city.json";
 import { layoutCity } from "../src/core/city/layout.js";
 import { cardFor } from "../src/core/city/cards.js";
-import { towerHeight } from "../src/core/city/heights.js";
+import { towerHeight, houseHeight } from "../src/core/city/heights.js";
 import { statsThrough, headlineInsight, monthRows } from "../src/core/summary/selectors.js";
 import { yearTotals } from "../src/core/summary/totals.js";
 import { displayHours } from "../src/core/format.js";
+
+const EVERYDAY_LABELS = ["Gym", "Family dinner", "Haircut", "School pickup", "Errands"];
+const everyday = {
+  ...sample,
+  series: [...sample.series, ...EVERYDAY_LABELS.map((label, k) => ({ id: `p${k}`, label, category: k % 2 ? "other" : "personal", totalHours: 12 }))],
+  months: sample.months.map((m) => ({ ...m, series: [...m.series, ...EVERYDAY_LABELS.map((_, k) => ({ id: `p${k}`, hours: 1 + k }))] })),
+};
 
 describe("city layout (FR-CITY-001/002)", () => {
   it("is identical across three runs", () => {
@@ -20,11 +27,14 @@ describe("city layout (FR-CITY-001/002)", () => {
     expect(layoutCity(sample).sites).toHaveLength(4);
   });
 
-  it("never puts more than nine things in a district", () => {
-    const layout = layoutCity(sample);
-    for (let month = 0; month < 12; month += 1) {
-      expect(layout.items.filter((i) => i.month === month).length).toBeLessThanOrEqual(9);
-    }
+  it("never uses more than nine lots in a district", () => {
+    [sample, everyday].forEach((summary) => {
+      const layout = layoutCity(summary);
+      for (let month = 0; month < 12; month += 1) {
+        const lots = new Set(layout.items.filter((i) => i.month === month).map((i) => i.lot || `${i.x}:${i.z}`));
+        expect(lots.size).toBeLessThanOrEqual(9);
+      }
+    });
   });
 
   it("makes taller towers for more hours, without a ceiling", () => {
@@ -42,6 +52,42 @@ describe("city layout (FR-CITY-001/002)", () => {
     const empty = { ...sample, netlify: null, months: sample.months.map((m) => ({ ...m, meetingHours: 0, focusHours: 0, cancelled: 0, travelDays: 0, series: [] })) };
     expect(layoutCity(empty).items).toEqual([]);
     expect(layoutCity(empty).sites).toEqual([]);
+  });
+});
+
+describe("houses for everyday plans", () => {
+  const layout = layoutCity(everyday);
+  const houses = layout.items.filter((i) => i.type === "house");
+
+  it("gives houses only to personal and other series, with hours in that month", () => {
+    const allowed = new Set(everyday.series.filter((s) => s.category === "personal" || s.category === "other").map((s) => s.id));
+    expect(houses.length).toBeGreaterThan(0);
+    houses.forEach((h) => {
+      expect(allowed.has(h.seriesId)).toBe(true);
+      expect(everyday.months[h.month].series.some((s) => s.id === h.seriesId)).toBe(true);
+    });
+  });
+
+  it("keeps a lot for houses even in a busy meeting month", () => {
+    expect(houses.some((h) => h.month === 0)).toBe(true);
+  });
+
+  it("packs at most four houses on one lot", () => {
+    const perLot = houses.reduce((m, h) => m.set(h.lot, (m.get(h.lot) || 0) + 1), new Map());
+    [...perLot.values()].forEach((n) => expect(n).toBeLessThanOrEqual(4));
+  });
+
+  it("shows a house's real hours for that month", () => {
+    houses.forEach((house) => {
+      const expected = everyday.months[house.month].series.find((s) => s.id === house.seriesId).hours;
+      expect(cardFor(everyday, house, 11).big).toBe(`${displayHours(expected)} h`);
+      expect(cardFor(everyday, house, 11).title).toBe(everyday.series.find((s) => s.id === house.seriesId).label);
+    });
+  });
+
+  it("makes houses a little taller with more hours, up to a cap", () => {
+    expect(houseHeight(5)).toBeGreaterThan(houseHeight(1));
+    expect(houseHeight(500)).toBe(houseHeight(1000));
   });
 });
 

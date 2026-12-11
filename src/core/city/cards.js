@@ -17,6 +17,19 @@ function towerCard(summary, item) {
   };
 }
 
+const HOUSE_KIND = { personal: "personal time", other: "everyday plans" };
+
+function houseCard(summary, item) {
+  const series = seriesById(summary, item.seriesId);
+  return {
+    kicker: "House",
+    title: series.label,
+    big: hoursText(seriesHoursInMonth(summary, item.seriesId, item.month)),
+    sub: `of ${HOUSE_KIND[series.category]} in ${MONTHS_FULL[item.month]}`,
+    note: "Plans that aren't meetings or focus blocks become houses.",
+  };
+}
+
 function parkCard(summary, item) {
   return {
     kicker: "Focus park",
@@ -54,11 +67,11 @@ function siteCard(summary, item, month) {
     title: summary.netlify.sites[item.siteIndex].name,
     big: countText(deploys, "deploy", "deploys"),
     sub: `shipped through ${MONTHS_FULL[month]}`,
-    note: "Every floor is a deploy.",
+    note: "The tower rises with every deploy.",
   };
 }
 
-const CARDS = { tower: towerCard, park: parkCard, ruins: ruinsCard, beach: beachCard, site: siteCard };
+const CARDS = { tower: towerCard, house: houseCard, park: parkCard, ruins: ruinsCard, beach: beachCard, site: siteCard };
 
 export function cardFor(summary, item, month) {
   return CARDS[item.type](summary, item, month);

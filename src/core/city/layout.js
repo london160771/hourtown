@@ -1,5 +1,5 @@
-import { GRID, TOWER, PARK, RUINS, SITE } from "./config.js";
-import { towerHeight, siteHeight } from "./heights.js";
+import { GRID, TOWER, PARK, RUINS, SITE, HOUSE } from "./config.js";
+import { towerHeight, siteHeight, houseHeight } from "./heights.js";
 import { summarySeed } from "./hash.js";
 import { seededRandom } from "../sample/random.js";
 import { MONTH_COUNT } from "../config.js";
@@ -55,24 +55,44 @@ function ruinPieces(count, rnd) {
   }));
 }
 
+const LOT_CORNERS = [
+  [-1, -1],
+  [1, 1],
+  [1, -1],
+  [-1, 1],
+];
+
+function houseItems(series, month, slots, seriesIndex) {
+  const lots = slots.slice(0, Math.ceil(series.length / HOUSE.perLot));
+  return series.slice(0, lots.length * HOUSE.perLot).map((s, k) => {
+    const lot = lots[Math.floor(k / HOUSE.perLot)];
+    const [cx, cz] = LOT_CORNERS[k % HOUSE.perLot];
+    return { type: "house", month, seriesId: s.id, colorIndex: seriesIndex.get(s.id), height: houseHeight(s.hours), lot: `${month}:${lot.x}:${lot.z}`, x: lot.x + cx * HOUSE.offset, z: lot.z + cz * HOUSE.offset };
+  });
+}
+
+function seriesOf(summary, data, categories) {
+  const ids = new Set(summary.series.filter((s) => categories.includes(s.category)).map((s) => s.id));
+  return data.series.filter((s) => ids.has(s.id) && s.hours > TOWER.minHours).sort((a, b) => b.hours - a.hours || a.id.localeCompare(b.id));
+}
+
 function monthItems(summary, month, rnd, seriesIndex) {
   const data = summary.months[month];
   const slots = shuffledSlots(districtOrigin(month), rnd);
-  const reserved = [data.travelDays > 0, data.cancelled > 0, data.focusHours > 0].filter(Boolean).length;
-  const meeting = new Set(summary.series.filter((s) => s.category === "meeting").map((s) => s.id));
-  const towers = data.series
-    .filter((s) => meeting.has(s.id) && s.hours > TOWER.minHours)
-    .sort((a, b) => b.hours - a.hours || a.id.localeCompare(b.id))
+  const houses = seriesOf(summary, data, HOUSE.categories);
+  const reserved = [data.travelDays > 0, data.cancelled > 0, data.focusHours > 0, houses.length > 0].filter(Boolean).length;
+  const towers = seriesOf(summary, data, ["meeting"])
     .slice(0, slots.length - reserved)
     .map((s) => ({ type: "tower", month, seriesId: s.id, colorIndex: seriesIndex.get(s.id), height: towerHeight(s.hours), ...slots.shift() }));
   const items = [...towers];
   if (data.travelDays > 0) items.push({ type: "beach", month, ...slots.shift() });
   if (data.cancelled > 0) items.push({ type: "ruins", month, pieces: ruinPieces(data.cancelled, rnd), ...slots.shift() });
   if (data.focusHours > 0) {
-    const parks = Math.min(slots.length, Math.max(1, Math.round(data.focusHours / PARK.focusHoursPerPark)));
+    const free = slots.length - (houses.length > 0 ? 1 : 0);
+    const parks = Math.min(free, Math.max(1, Math.round(data.focusHours / PARK.focusHoursPerPark)));
     for (let p = 0; p < parks; p += 1) items.push({ type: "park", month, trees: parkTrees(rnd), ...slots.shift() });
   }
-  return items;
+  return [...items, ...houseItems(houses, month, slots, seriesIndex)];
 }
 
 function netlifySites(summary) {

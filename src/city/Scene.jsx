@@ -15,6 +15,7 @@ import Snow from "./Snow.jsx";
 import Workers from "./Workers.jsx";
 import Marker from "./Marker.jsx";
 import CameraRig from "./CameraRig.jsx";
+import RoadMarks from "./RoadMarks.jsx";
 
 function useLook(month, reducedMotion, startBuilt) {
   const [state] = useState(() => ({ value: startBuilt || reducedMotion ? month : 0, snow: 0 }));
@@ -67,10 +68,14 @@ export default function Scene({ summary, month, reducedMotion, interactive, star
       <Lighting lookState={look} center={center} materials={materials} water={water} onSky={onSky} />
       <CameraRig rig={rig} size={layout.size} interactive={interactive} reducedMotion={reducedMotion} />
       <Island ref={water} layout={layout} center={center} box={geometries.box} netlifyLabel={districtLabel(summary, canConnect)} />
+      <RoadMarks size={layout.size} geometry={geometries.box} />
       <InstancedParts parts={parts.towers} groups={parts.groups} growth={growth} geometry={geometries.box} material={materials.tower} groundY={parts.groundY} onPick={pick} />
       <InstancedParts parts={parts.boxes} groups={parts.groups} growth={growth} geometry={geometries.box} material={materials.part} groundY={parts.groundY} onPick={pick} />
       <InstancedParts parts={parts.crowns} groups={parts.groups} growth={growth} geometry={geometries.crown} material={materials.part} groundY={parts.groundY} onPick={pick} />
       <InstancedParts parts={parts.umbrellas} groups={parts.groups} growth={growth} geometry={geometries.umbrella} material={materials.part} groundY={parts.groundY} onPick={pick} />
+      <InstancedParts parts={parts.roofs} groups={parts.groups} growth={growth} geometry={geometries.roof} material={materials.part} groundY={parts.groundY} onPick={pick} />
+      <InstancedParts parts={siteParts.crowns} groups={siteParts.groups} growth={siteGrowth} geometry={geometries.box} material={materials.site} groundY={parts.groundY} onPick={pick} />
+      <InstancedParts parts={siteParts.antennas} groups={siteParts.groups} growth={siteGrowth} geometry={geometries.box} material={materials.part} groundY={parts.groundY} onPick={pick} />
       <InstancedParts parts={siteParts.towers} groups={siteParts.groups} growth={siteGrowth} geometry={geometries.box} material={materials.site} groundY={parts.groundY} onPick={pick} />
       <Workers count={workers} size={layout.size} geometry={geometries.worker} material={materials.worker} reducedMotion={reducedMotion} />
       <Snow size={layout.size} lookState={look} reducedMotion={reducedMotion} />

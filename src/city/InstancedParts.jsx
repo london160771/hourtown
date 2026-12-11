@@ -12,6 +12,9 @@ function placePart(part, group, value) {
   if (value < GROWTH.visibleAbove) {
     dummy.position.set(group.x, 0, group.z);
     dummy.scale.setScalar(0);
+  } else if (part.onTop) {
+    dummy.position.set(group.x + px, py + value, group.z + pz);
+    dummy.scale.set(sx, sy, sz);
   } else if (group.kind === "y") {
     dummy.position.set(group.x + px, py, group.z + pz);
     dummy.scale.set(sx, sy * value, sz);

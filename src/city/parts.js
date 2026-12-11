@@ -1,14 +1,31 @@
 import { PALETTE } from "./look.js";
-import { PARK } from "../core/city/config.js";
-import { TOWER } from "../core/city/config.js";
+import { PARK, TOWER, SITE, HOUSE } from "../core/city/config.js";
 import { GROUND_Y } from "./sceneConfig.js";
 
 const PARK_GROUND = { size: 3, height: 0.12 };
 const RUINS_GROUND = { size: 3, height: 0.1 };
 const CROWN_LIFT = 0.4;
+const ROOF = { overhang: 1.18, height: 0.75 };
+const TOWER_CAP = { inset: 0.55, height: 0.35 };
+const SITE_CROWN = { inset: 0.8, height: 0.5 };
+const ANTENNA = { width: 0.12, height: 1.6 };
 
 function part(group, x, y, z, sx, sy, sz, color, rotation = [0, 0, 0]) {
   return { group, position: [x, y, z], scale: [sx, sy, sz], rotation, color };
+}
+
+function onTop(piece) {
+  return { ...piece, onTop: true };
+}
+
+function houseParts(gi, item) {
+  const wall = PALETTE.houseWalls[item.colorIndex % PALETTE.houseWalls.length];
+  const roof = PALETTE.houseRoofs[item.colorIndex % PALETTE.houseRoofs.length];
+  const roofWidth = HOUSE.width * ROOF.overhang;
+  return {
+    body: part(gi, 0, 0, 0, HOUSE.width, item.height, HOUSE.width, wall),
+    roof: part(gi, 0, item.height, 0, roofWidth, ROOF.height, roofWidth, roof),
+  };
 }
 
 function parkParts(gi, item) {
@@ -43,10 +60,21 @@ export function buildParts(layout) {
   const boxes = [];
   const crowns = [];
   const umbrellas = [];
+  const roofs = [];
+  const caps = [];
   layout.items.forEach((item) => {
     const gi = groups.length;
-    groups.push({ item, x: item.x, z: item.z, month: item.month, kind: item.type === "tower" ? "y" : "all", height: item.height || 1 });
-    if (item.type === "tower") towers.push(part(gi, 0, 0, 0, TOWER.width, 1, TOWER.width, PALETTE.towers[item.colorIndex % PALETTE.towers.length]));
+    const top = item.type === "house" ? GROUND_Y + item.height + ROOF.height : undefined;
+    groups.push({ item, x: item.x, z: item.z, month: item.month, kind: item.type === "tower" ? "y" : "all", height: item.height || 1, top });
+    if (item.type === "tower") {
+      towers.push(part(gi, 0, 0, 0, TOWER.width, 1, TOWER.width, PALETTE.towers[item.colorIndex % PALETTE.towers.length]));
+      caps.push(onTop(part(gi, 0, 0, 0, TOWER.width * TOWER_CAP.inset, TOWER_CAP.height, TOWER.width * TOWER_CAP.inset, PALETTE.rooftop)));
+    }
+    if (item.type === "house") {
+      const h = houseParts(gi, item);
+      towers.push(h.body);
+      roofs.push(h.roof);
+    }
     if (item.type === "park") {
       const p = parkParts(gi, item);
       boxes.push(...p.boxes);
@@ -59,11 +87,14 @@ export function buildParts(layout) {
       umbrellas.push(b.umbrella);
     }
   });
-  return { groups, towers, boxes, crowns, umbrellas, groundY: GROUND_Y };
+  return { groups, towers, boxes: [...boxes, ...caps], crowns, umbrellas, roofs, groundY: GROUND_Y };
 }
 
 export function buildSiteParts(layout) {
   const groups = layout.sites.map((site) => ({ item: site, x: site.x, z: site.z, month: -1, kind: "y", heightByMonth: site.heightByMonth }));
-  const towers = layout.sites.map((site, gi) => part(gi, 0, 0, 0, 3.2, 1, 3.2, PALETTE.sites[site.colorIndex % PALETTE.sites.length]));
-  return { groups, towers };
+  const color = (site) => PALETTE.sites[site.colorIndex % PALETTE.sites.length];
+  const towers = layout.sites.map((site, gi) => part(gi, 0, 0, 0, SITE.width, 1, SITE.width, color(site)));
+  const crowns = layout.sites.map((site, gi) => onTop(part(gi, 0, 0, 0, SITE.width * SITE_CROWN.inset, SITE_CROWN.height, SITE.width * SITE_CROWN.inset, color(site))));
+  const antennas = layout.sites.map((_, gi) => onTop(part(gi, 0, SITE_CROWN.height, 0, ANTENNA.width, ANTENNA.height, ANTENNA.width, PALETTE.antenna)));
+  return { groups, towers, crowns, antennas };
 }

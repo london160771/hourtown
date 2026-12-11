@@ -8,12 +8,21 @@ const CROWN = { radius: 0.55, detail: 0 };
 const WORKER_SEGMENTS = [8, 6];
 const SITE_TOP_GLOW = 0.35;
 const WORKER_GLOW = 0.6;
+const ROOF_SIDES = 4;
+
+function roofGeometry() {
+  const roof = new ConeGeometry(Math.SQRT1_2, 1, ROOF_SIDES);
+  roof.rotateY(Math.PI / ROOF_SIDES);
+  roof.translate(0, 0.5, 0);
+  return roof;
+}
 
 export function createGeometries() {
   const box = new BoxGeometry(1, 1, 1);
   box.translate(0, 0.5, 0);
   return {
     box,
+    roof: roofGeometry(),
     crown: new IcosahedronGeometry(CROWN.radius, CROWN.detail),
     umbrella: new ConeGeometry(UMBRELLA.radius, UMBRELLA.height, UMBRELLA.segments),
     worker: new SphereGeometry(1, ...WORKER_SEGMENTS),

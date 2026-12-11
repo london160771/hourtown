@@ -61,7 +61,7 @@ function monthItems(summary, month, rnd, seriesIndex) {
   const reserved = [data.travelDays > 0, data.cancelled > 0, data.focusHours > 0].filter(Boolean).length;
   const meeting = new Set(summary.series.filter((s) => s.category === "meeting").map((s) => s.id));
   const towers = data.series
-    .filter((s) => meeting.has(s.id) && s.hours >= TOWER.minHours)
+    .filter((s) => meeting.has(s.id) && s.hours > TOWER.minHours)
     .sort((a, b) => b.hours - a.hours || a.id.localeCompare(b.id))
     .slice(0, slots.length - reserved)
     .map((s) => ({ type: "tower", month, seriesId: s.id, colorIndex: seriesIndex.get(s.id), height: towerHeight(s.hours), ...slots.shift() }));

@@ -11,7 +11,7 @@ export const TOWER = {
   perHour: 0.55,
   linearUntilHours: 20,
   extraPerLogHour: 3,
-  minHours: 3,
+  minHours: 0,
 };
 export const PARK = { focusHoursPerPark: 22, minTrees: 3, treeSpread: 3, spread: 2.1, trunkHeight: 0.45, scaleMin: 0.65, scaleSpread: 0.5 };
 export const RUINS = { extraPieces: 2, maxPieces: 10, spread: 2 };

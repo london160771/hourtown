@@ -10,10 +10,10 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 5 — Netlify district
-- **Status:** Phases 0–4 done (Phase 4 merged to `main`, `99c369b`). Phase 5 code done on `dev` (`8d74528`); live OAuth check pending
-- **Next step:** after M2, merge Phase 5 to `main` and test sign-in with the owner's account
-- **Blocked by:** owner — M2 (create the Netlify OAuth app, add `VITE_NETLIFY_CLIENT_ID`)
+- **Active phase:** Phase 6 — Polish, failure lab, submission pack
+- **Status:** Phases 0–5 done; Phase 5 merged to `main` (`b7fe689`); owner's real calendar + Netlify sign-in checked live
+- **Next step:** Phase 6
+- **Blocked by:** nothing
 
 ## 2. Phase tracker
 
@@ -21,12 +21,12 @@
 |---|---|---|---|---|
 | 0 — Foundation | Done | 2026-12-10 | `3d20cc8` | — |
 | M1 — Owner connects repo to Netlify | Done | 2026-12-10 | — | — |
-| 1 — Calendar core (Gate 0.1) | Done (fixtures); real export pending | 2026-12-10 | `a755206` | — |
+| 1 — Calendar core (Gate 0.1) | Done (fixtures + owner's real export) | 2026-12-10 | `a755206` | — |
 | 2 — The city | Done | 2026-12-10 | `356bd0d` | — |
 | 3 — AI Gateway (Gate 0.2) | Done | 2026-12-10 | `dfd243f`, `6bf6c37` | A done |
 | 4 — Database + sharing (Gate 0.3) | Done | 2026-12-10 | `e60f90c` | B done |
-| M2 — Owner creates Netlify OAuth app | Asked 2026-12-10 | | | — |
-| 5 — Netlify district (Gate 0.4) | Built on `dev`; live check waits for M2 | 2026-12-10 | `8d74528` | — |
+| M2 — Owner creates Netlify OAuth app | Done | 2026-12-11 | | — |
+| 5 — Netlify district (Gate 0.4) | Done | 2026-12-11 | `8d74528` | — |
 | 6 — Polish + submission pack | Not started | | | C |
 | M3 — Owner submits | Not started | | | — |
 | 7 — P1 extras | Not started | | | — |
@@ -86,7 +86,7 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 | 1. Calendar parsing | Passed on fixtures | `tests/calendar-*.test.js`; real export still to try | 2026-12-10 |
 | 2. AI Gateway from a Function | Passed | Live `/api/classify` and `/api/report` return `sortedBy:"ai"` with zero config | 2026-12-10 |
 | 3. Netlify Database | Passed | Save/open/delete through a deployed Function on the `dev` deploy | 2026-12-10 |
-| 4. Netlify OAuth + CORS | CORS passed; OAuth pending M2 | Preflight returns `access-control-allow-origin: *` | 2026-12-10 |
+| 4. Netlify OAuth + CORS | Passed | Owner signed in on the live site; district showed 5 real deploys | 2026-12-11 |
 
 ## 8. Known issues and limitations
 
@@ -110,6 +110,8 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 ## 10. Build log
 
 Newest first. One line per phase or meaningful change.
+
+- **2026-12-11** — Phase 5 live (`b7fe689`): owner's OAuth sign-in worked (5 deploys). Real-calendar check found two issues, fixed on `dev` (`43c213d`): sparse calendars built no towers (3 h rule removed), report hours rounded differently from cards.
 
 - **2026-12-10** — Phase 5 built on `dev`: popup OAuth + token fallback (memory only), deploy counting, district, include-in-share toggle, privacy text. 109 tests pass. Waiting on M2 for the live check.
 

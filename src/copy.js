@@ -83,3 +83,5 @@ export const NETLIFY_TEXT = {
     default: "Couldn't read your Netlify deploys. Try again.",
   },
 };
+
+export const DISTRICT_LABEL = { connected: "Netlify district", connect: "Connect Netlify", none: "No Netlify district" };

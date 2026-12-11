@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import CityCanvas from "./city/CityCanvas.jsx";
+import CityCanvas from "./city/LazyCityCanvas.jsx";
 import { hasWebGL, prefersReducedMotion } from "./city/webgl.js";
 import { createRig } from "./city/cameraMath.js";
 import { CITY_SIZE } from "./core/city/layout.js";

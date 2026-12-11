@@ -1,3 +1,4 @@
+import { DISTRICT_LABEL } from "../copy.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { layoutCity } from "../core/city/layout.js";
@@ -24,7 +25,12 @@ function useLook(month, reducedMotion, startBuilt) {
   return state;
 }
 
-export default function Scene({ summary, month, reducedMotion, interactive, startBuilt, rig, onPick, onSky, selected }) {
+function districtLabel(summary, canConnect) {
+  if (summary.netlify) return DISTRICT_LABEL.connected;
+  return canConnect ? DISTRICT_LABEL.connect : DISTRICT_LABEL.none;
+}
+
+export default function Scene({ summary, month, reducedMotion, interactive, startBuilt, rig, onPick, onSky, selected, canConnect }) {
   const layout = useMemo(() => layoutCity(summary), [summary]);
   const parts = useMemo(() => buildParts(layout), [layout]);
   const siteParts = useMemo(() => buildSiteParts(layout), [layout]);
@@ -60,7 +66,7 @@ export default function Scene({ summary, month, reducedMotion, interactive, star
     <>
       <Lighting lookState={look} center={center} materials={materials} water={water} onSky={onSky} />
       <CameraRig rig={rig} size={layout.size} interactive={interactive} reducedMotion={reducedMotion} />
-      <Island ref={water} layout={layout} center={center} box={geometries.box} netlifyLabel={summary.netlify ? "Netlify district" : "Connect Netlify"} />
+      <Island ref={water} layout={layout} center={center} box={geometries.box} netlifyLabel={districtLabel(summary, canConnect)} />
       <InstancedParts parts={parts.towers} groups={parts.groups} growth={growth} geometry={geometries.box} material={materials.tower} groundY={parts.groundY} onPick={pick} />
       <InstancedParts parts={parts.boxes} groups={parts.groups} growth={growth} geometry={geometries.box} material={materials.part} groundY={parts.groundY} onPick={pick} />
       <InstancedParts parts={parts.crowns} groups={parts.groups} growth={growth} geometry={geometries.crown} material={materials.part} groundY={parts.groundY} onPick={pick} />

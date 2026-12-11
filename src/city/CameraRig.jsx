@@ -63,8 +63,18 @@ function usePointerControls(element, rig, size, enabled) {
   }, [element, rig, size, enabled]);
 }
 
-export default function CameraRig({ rig, size, interactive, reducedMotion }) {
+const RIG_POINTS = ["want", "focus", "home"];
+
+function withVectors(rig) {
+  RIG_POINTS.forEach((key) => {
+    if (!(rig[key] instanceof Vector3)) rig[key] = new Vector3(rig[key].x, rig[key].y, rig[key].z);
+  });
+  return rig;
+}
+
+export default function CameraRig({ rig: plainRig, size, interactive, reducedMotion }) {
   const { camera, gl, size: viewport } = useThree();
+  const rig = useMemo(() => withVectors(plainRig), [plainRig]);
   const drift = useMemo(() => rig.home.clone(), [rig]);
   usePointerControls(gl.domElement, rig, size, interactive);
 

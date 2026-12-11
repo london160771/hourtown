@@ -26,6 +26,7 @@ export default function OwnCity({ calendar, setCalendar, navigate }) {
       key={summary.createdAt}
       summary={summary}
       notice={notice}
+      canConnect
       actions={
         <>
           <div className="actions">

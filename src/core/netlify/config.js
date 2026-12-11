@@ -1,0 +1,10 @@
+export const NETLIFY_API = "https://api.netlify.com/api/v1";
+export const NETLIFY_AUTHORIZE = "https://app.netlify.com/authorize";
+export const PER_PAGE = 100;
+export const MAX_SITE_PAGES = 5;
+export const MAX_DEPLOY_PAGES = 20;
+export const MAX_SITES_CHECKED = 30;
+export const MAX_DISTRICT_SITES = 6;
+export const MAX_SITE_NAME_CHARS = 63;
+export const OAUTH_CALLBACK_PATH = "/oauth/callback";
+export const OAUTH_MESSAGE = "hourtown:netlify-oauth";

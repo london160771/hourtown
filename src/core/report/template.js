@@ -1,3 +1,4 @@
+import { displayHours } from "../format.js";
 import { MONTHS_FULL } from "../months.js";
 import { yearTotals } from "../summary/totals.js";
 
@@ -22,8 +23,8 @@ export function reportValues(summary) {
   const totals = yearTotals(summary);
   return {
     year: summary.year,
-    meetingHours: Math.round(totals.meetingHours),
-    focusHours: Math.round(totals.focusHours),
+    meetingHours: displayHours(totals.meetingHours),
+    focusHours: displayHours(totals.focusHours),
     cancelled: totals.cancelled,
     travelDays: totals.travelDays,
     deploys: totals.deploys,

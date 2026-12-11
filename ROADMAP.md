@@ -18,6 +18,9 @@
 | 2026-12-10 | Agent-run workers from real Netlify agent run data | Netlify district | Not sure the public API exposes agent runs | M |
 | 2026-12-10 | Replay your worst month as a mini-game | Ideation | Theme risk + time | L |
 | 2026-12-10 | Direct Google / Outlook calendar connect (OAuth) | Upload friction | Scope + verification time | H |
+| 2026-12-11 | "Rules only" switch so no titles go to AI | Privacy review (Phase 6) | Not in P0 scope; the fallback already exists | M |
+| 2026-12-11 | Edit building names before sharing | Rule labels can hold people's names | Share note + List view cover it for now | M |
+| 2026-12-11 | Keyboard focus for individual buildings | Accessibility pass | List view gives the same data by keyboard | L |
 
 ## 3. After the hackathon / next version
 

@@ -9,7 +9,7 @@ body {
   transition: background-color 0.5s;
 }
 button { font: inherit; color: inherit; }
-button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 a { color: var(--teal); }
 
 .pan {

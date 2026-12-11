@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import CityCanvas from "../city/CityCanvas.jsx";
+import CityCanvas from "../city/LazyCityCanvas.jsx";
 import { hasWebGL, prefersReducedMotion } from "../city/webgl.js";
-import { createRig } from "../city/cameraMath.js";
+import { aimRig, createRig } from "../city/cameraMath.js";
 import { cardFor } from "../core/city/cards.js";
 import { CITY_SIZE } from "../core/city/layout.js";
 import { useYearPlayer } from "../ui/useYearPlayer.js";
@@ -15,7 +15,7 @@ function paintSky(color) {
   document.body.style.backgroundColor = `#${color.getHexString()}`;
 }
 
-export default function CityPage({ summary, actions, notice }) {
+export default function CityPage({ summary, actions, notice, canConnect = false }) {
   const webgl = useMemo(() => hasWebGL(), []);
   const reducedMotion = useMemo(() => prefersReducedMotion(), []);
   const [view, setView] = useState(webgl ? "city" : "list");
@@ -28,7 +28,7 @@ export default function CityPage({ summary, actions, notice }) {
   const pick = useCallback(
     (group) => {
       setSelected(group);
-      rig.want.set(group.x, 0, group.z);
+      aimRig(rig, group.x, group.z);
     },
     [rig],
   );
@@ -53,6 +53,7 @@ export default function CityPage({ summary, actions, notice }) {
           onSky={paintSky}
           selected={hidden ? null : selected}
           onMissed={close}
+          canConnect={canConnect}
         />
       )}
       <TitleCard summary={summary} month={month} view={view} onView={webgl ? changeView : undefined} actions={actions} notice={notice} />

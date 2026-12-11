@@ -12,7 +12,7 @@
 
 - **Active phase:** M3 — owner submits
 - **Status:** Phases 0–6 done; Phase 6 merged to `main` (`3e49aa7`); failure lab checked live
-- **Next step:** owner submits with `SUBMISSION.md`. Phase 7 (P1 extras) only before the internal cutoff, Dec 14 11:00 PM WAT
+- **Next step:** owner submits with `SUBMISSION.md`. Phase 7 extras (year tour, postcard PNG, compare) are on `dev`; merging to `main` waits for the owner's OK (15 credits). Internal cutoff Dec 14 11:00 PM WAT
 - **Blocked by:** owner — M3 (submit the form)
 
 ## 2. Phase tracker
@@ -29,7 +29,7 @@
 | 5 — Netlify district (Gate 0.4) | Done | 2026-12-11 | `8d74528` | — |
 | 6 — Polish + submission pack | Done | 2026-12-11 | `1eed833` | C done |
 | M3 — Owner submits | Asked 2026-12-11 | | | — |
-| 7 — P1 extras | Not started | | | — |
+| 7 — P1 extras (tour, postcard, compare) | Built on `dev`, not merged | 2026-12-11 | see build log | — |
 
 Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
 
@@ -114,6 +114,8 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 ## 10. Build log
 
 Newest first. One line per phase or meaningful change.
+
+- **2026-12-11** — Phase 7 extras on `dev`: "Tour the year" flythrough (12 month stops at the tallest tower, captions from the summary, ends on the Mayor's report), "Postcard PNG" (1080×1350 with stats and source label), `/compare/:a/:b` with one shared timeline and a paste-a-link form. `npm run verify` passes (123 tests, 20 files); new shots `tour`, `tour-finale`, `postcard` (+ `postcard-file-*`), `compare`, `compare-form` checked at 1280 and 390.
 
 - **2026-12-11** — City polish on a branch (not merged): houses for personal/other plans so light calendars look lived-in, taller Netlify towers with crowns, podiums and antennas, rooftop caps on towers, sidewalks and road markings. `npm run verify` passes (116 tests, 19 files). New shot `uploaded-light` from `tests/fixtures/light.ics`; `SHOTS_ONLY=a,b npm run shots` runs a subset.
 

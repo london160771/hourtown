@@ -169,8 +169,9 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | FR-SAFE-003 | P0 | Daily AI limit: a counter in Netlify Database (`ai_usage`) caps AI-sorted builds per day (config, default 150). Over the limit → rules only, labelled "Sorted with simple rules". | Counter test; at the cap, classify returns `sortedBy: "rules"` without calling AI. |
 | FR-SAFE-002 | P0 | Shared city pages are unlisted: random slugs, `noindex` meta, no public gallery. | Slug ≥ 10 random chars; page has `<meta name="robots" content="noindex">`. |
 | FR-PRIV-001 | P0 | Privacy page `/privacy` in plain words: what stays in the browser, what goes to AI, what is stored, how to delete. Linked from the upload panel and the footer. | Page exists; its statements match PRD §11 and the code. |
-| FR-P1-001 | P1 | Visit a friend's city side by side: `/compare/:a/:b`. | Two cities, same month slider. |
-| FR-P1-002 | P1 | Download a poster PNG of the city. | PNG matches the on-screen city. |
+| FR-P1-001 | P1 | Visit a friend's city side by side: `/compare/:a/:b` (both shared slugs, read with the existing `GET /api/cities/:slug`). Entry: "Compare with another city" on a shared city and after sharing your own. | Two cities, same month slider; a bad link says so; page is `noindex`. |
+| FR-P1-002 | P1 | Download a postcard PNG (1080×1350) of the city with its stats through the current month and its source label. | PNG city matches the on-screen city; tile numbers equal the title card's; the sample postcard carries "Sample city — made-up data". |
+| FR-P1-004 | P1 | Year tour: "Tour the year" flies the camera to each month's tallest tower with a one-line caption of that month's real numbers, then ends on the Mayor's report. Any timeline or tap ends it. | 12 month stops + finale; captions read only the summary; empty months say "A quiet month on the calendar." |
 | FR-P1-003 | P1 | Runs as trails: upload a GPX file and runs become paths around the island. | GPX fixture draws trails. |
 
 ---
@@ -358,6 +359,9 @@ No extra endpoints beyond this table.
 | 2026-12-10 | Netlify sign-in opens in a popup (implicit flow, `response_type=token`, random `state` checked); `/oauth/callback` posts the token to the opener (same origin only) and closes. A pasted personal access token is always offered too. Both stay in memory only | A full-page redirect would lose the in-tab calendar (it's never stored). The token box also covers blocked popups and sites without the OAuth app. |
 | 2026-12-10 | `api.netlify.com` allows browser calls | Evidence (Phase 5): preflight from `Origin: https://hourtown.netlify.app` returned `access-control-allow-origin: *`, `allow-headers: authorization` and exposes `Link`. Gate 0.4 CORS half passed; OAuth half waits for M2. |
 | 2026-12-10 | District data: sites from `GET /sites?filter=all` (≤ 5 pages); only sites published or updated since Jan 1 of the city's year, at most 30; deploys from `GET /sites/{id}/deploys` (100 a page, stop once a page reaches last year, ≤ 20 pages); count `context: production` + `state: ready` by `published_at` month in the viewer's time zone; keep the top 6 sites with deploys | Netlify's API spec lists only `page`/`per_page` for deploys, so filtering is client-side. Caps keep a busy account well under the 500 requests/minute API limit. |
+| 2026-12-11 | Phase 7 = year tour + postcard + compare (owner picked these; GPX dropped). Tour is a new P1 (FR-P1-004) | Owner asked in the project thread. The tour sells the idea in a short demo and reuses the timeline. |
+| 2026-12-11 | Postcard is drawn in the browser (canvas 2D over a one-off 1080×960 render of the city from the home view), no server call | No new endpoint (§14); the summary is the only number source. |
+| 2026-12-11 | Compare reads both cities with the existing `GET /api/cities/:slug`; slug checks move to `src/core/share/slug.js`, shared by browser and server | No new endpoint; one slug rule. |
 | 2026-12-10 | Logo: an isometric toy-town tower with lit windows and a teal Netlify block on a grass tile, night-sky background, prototype palette. `public/logo.svg` (also the favicon), PNGs made by `npm run icons` | Owner asked for a logo and favicon. |
 
 ---
@@ -418,7 +422,7 @@ Each case must be handled live with a clear message:
 
 1. **Landing `/`** — hero over a slowly turning sample city; **Build my city** and **See a sample city**; one line on privacy.
 2. **Upload** (panel on `/`) — drop zone, how-to-export help, progress steps (Reading → Sorting → Building).
-3. **City `/city`, `/sample`, `/c/:slug`** — the 3D city (look = `docs/prototype.html`): title card with stats + insight + report, City/List toggle, month timeline, building card, Connect Netlify, Share.
+3. **City `/city`, `/sample`, `/c/:slug`, `/compare/:a/:b`** — the 3D city (look = `docs/prototype.html`): title card with stats + insight + report, City/List toggle, month timeline, building card, Connect Netlify, Share.
 4. **Privacy `/privacy`** — plain-words privacy page (FR-PRIV-001).
 5. **Not found / error** states inside the same layout.
 
@@ -473,7 +477,7 @@ Judging: creativity, use of the Netlify primitive, polish — equal weight.
 ## 26. Scope control
 
 **P0 — must ship:** FR-UP-*, FR-CAL-*, FR-AI-*, FR-CITY-*, FR-NET-*, FR-SHARE-001/002/003, FR-SAMPLE-001, FR-YEAR-001, FR-TZ-001, FR-SAFE-*, FR-PRIV-001, failure lab §18.
-**P1 — only after P0 is deployed and working live:** FR-P1-001 (compare), FR-P1-002 (poster), FR-P1-003 (GPX trails), launch clip.
+**P1 — only after P0 is deployed and working live:** FR-P1-004 (year tour), FR-P1-002 (postcard), FR-P1-001 (compare), FR-P1-003 (GPX trails), launch clip.
 **Never in this build (→ ROADMAP.md):** neighbours/people, direct Google/Outlook connect, accounts, team cities.
 
 ---
@@ -531,7 +535,7 @@ The agent builds phases in order and continues to the next phase automatically w
 - **Manual step (stop):** owner submits the form (CLAUDE.md §11, M3).
 
 ### Phase 7 — P1 extras (only if before the internal cutoff)
-Order: poster PNG → compare cities → GPX trails. Each one is its own commit; stop extras at the internal cutoff.
+Order (owner's pick, 2026-12-11): year tour → postcard PNG → compare cities. GPX trails not planned. Stop extras at the internal cutoff.
 
 ---
 

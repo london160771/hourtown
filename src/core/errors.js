@@ -11,6 +11,7 @@ export const ERRORS = {
   rate_limited: { retryable: true, nextAction: "Wait a minute" },
   city_unavailable: { retryable: true, nextAction: "Try again in a minute" },
   bad_request: { retryable: false, nextAction: "Fix the request" },
+  postcard_failed: { retryable: true, nextAction: "Try again" },
 };
 
 export class HourtownError extends Error {

@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { deleteCity, forgetDeleteKey, rememberDeleteKey, saveCity, shareUrl } from "../services/cities.js";
 import { SHARE, SAVE_ERROR_TEXT, NETLIFY_TEXT } from "../copy.js";
+import CompareForm from "./CompareForm.jsx";
 
 function errorText(error) {
   return SAVE_ERROR_TEXT[error?.code] ?? SAVE_ERROR_TEXT.save_failed;
 }
 
-export default function SharePanel({ summary, includeDistrict, onIncludeDistrict }) {
+export default function SharePanel({ summary, includeDistrict, onIncludeDistrict, navigate }) {
   const [state, setState] = useState({ status: "idle" });
   const [copied, setCopied] = useState(false);
 
@@ -67,6 +68,7 @@ export default function SharePanel({ summary, includeDistrict, onIncludeDistrict
       {!state.keyKept && <p className="tag notice">{SHARE.keyNotSaved} <code>{state.deleteKey}</code></p>}
       <button type="button" className="btn" onClick={remove}>{SHARE.remove}</button>
       {state.error && <p className="tag notice" role="alert">{state.error}</p>}
+      <CompareForm slug={state.slug} navigate={navigate} />
     </div>
   );
 }

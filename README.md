@@ -19,7 +19,9 @@ A 1-hour weekly sync is 52 hours a year — more than a full work week. Calendar
 - AI sorts your events into towers, houses, parks, ruins and beaches.
 - Drag the month slider: the light, the city and the numbers follow.
 - Connect Netlify to see what you shipped next to where your time went.
-- Share your city with one link.
+- Press **Tour the year**: the camera flies month by month while captions read your real numbers, ending on the Mayor's report.
+- Download a **postcard PNG** of your city and its stats.
+- Share your city with one link, and **compare** two shared cities side by side.
 
 ## Judge path, 60 seconds
 1. Open the live site → **See a sample city**.

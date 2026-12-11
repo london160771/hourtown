@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CityPage from "./CityPage.jsx";
 import NotFound from "./NotFound.jsx";
+import CompareForm from "../ui/CompareForm.jsx";
 import { deleteCity, deleteKeyFor, forgetDeleteKey, loadCity } from "../services/cities.js";
 import { useNoIndex } from "../useNoIndex.js";
 import { LOADING_CITY, SAVE_ERROR_TEXT, SHARE, SHARED_TAG } from "../copy.js";
@@ -51,6 +52,7 @@ export default function SharedCity({ slug, navigate }) {
             {deleteKey && <button type="button" className="btn" onClick={remove}>{SHARE.remove}</button>}
           </div>
           {deleteError && <p className="tag notice" role="alert">{deleteError}</p>}
+          <CompareForm slug={slug} navigate={navigate} />
         </>
       }
     />

@@ -85,3 +85,25 @@ export const NETLIFY_TEXT = {
 };
 
 export const DISTRICT_LABEL = { connected: "Netlify district", connect: "Connect Netlify", none: "No Netlify district" };
+
+export const TOUR_TEXT = { button: "Tour the year", stop: "Stop the tour", monthKicker: "Month", finaleKicker: "The year in one breath" };
+export const POSTCARD_TEXT = {
+  button: "Postcard PNG",
+  making: "Making…",
+  failed: "Couldn't make the postcard. Try again.",
+  sourceTag: { sample: SAMPLE_TAG, ai: AI_TAG, rules: RULES_TAG },
+};
+export const COMPARE_TEXT = {
+  open: "Compare with another city",
+  label: "Paste a shared city link",
+  placeholder: "https://…/c/…",
+  go: "Compare",
+  badLink: "That isn't a shared Hourtown link. It looks like …/c/ followed by 12 letters and numbers.",
+  sameCity: "That's this same city. Paste a different link.",
+  title: "Two cities, one year",
+  left: "City A",
+  right: "City B",
+  missing: "This city couldn't be opened.",
+  noWebGL: "Your browser can't show the 3D cities, so here are their totals.",
+  swap: "Swap sides",
+};

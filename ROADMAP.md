@@ -31,7 +31,6 @@
 
 **Later:**
 - City-to-city visits with a shared timeline.
-- Compare 2026 vs 2027.
 
 **Probably never:**
 - Storing raw calendars (breaks the core guarantee).

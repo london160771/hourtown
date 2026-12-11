@@ -25,8 +25,11 @@ export function createRig(center, aspect) {
   return { want: point(), focus: point(), home: point(), userZoom: phone ? CAMERA.phoneZoom : 1 };
 }
 
-
 export function aimRig(rig, x, z) {
   rig.want.x = x;
   rig.want.z = z;
+}
+
+export function zoomRig(rig, zoom) {
+  rig.userZoom = clampZoom(zoom);
 }

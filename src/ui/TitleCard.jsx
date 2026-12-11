@@ -14,7 +14,7 @@ function insightText(insight) {
   return insight.deploys === null ? base : `${base} You shipped ${insight.deploys} deploys that month.`;
 }
 
-export default function TitleCard({ summary, month, view, onView, actions, notice }) {
+export default function TitleCard({ summary, month, view, onView, actions, notice, tools }) {
   const stats = statsThrough(summary, month);
   return (
     <header className="top pan">
@@ -41,6 +41,7 @@ export default function TitleCard({ summary, month, view, onView, actions, notic
       {summary.report && !summary.sample && summary.reportBy !== "ai" && <p className="tag report-tag">{REPORT_FALLBACK_TAG}</p>}
       {notice && <p className="tag notice" role="status">{NOTICE_TEXT[notice]}</p>}
       <p className={summary.sample ? "tag sample" : "tag"}>{tagFor(summary)}</p>
+      {tools}
       {actions}
     </header>
   );

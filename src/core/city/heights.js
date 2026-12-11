@@ -1,4 +1,4 @@
-import { TOWER, SITE } from "./config.js";
+import { TOWER, SITE, HOUSE } from "./config.js";
 
 function softLinear(value, limit, perUnit, perLog) {
   if (value <= limit) return value * perUnit;
@@ -11,4 +11,8 @@ export function towerHeight(hours) {
 
 export function siteHeight(deploys) {
   return SITE.base + softLinear(deploys, SITE.linearUntilDeploys, SITE.perDeploy, SITE.extraPerLogDeploy);
+}
+
+export function houseHeight(hours) {
+  return HOUSE.base + Math.min(HOUSE.maxExtra, hours * HOUSE.perHour);
 }

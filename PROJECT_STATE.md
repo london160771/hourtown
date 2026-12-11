@@ -10,10 +10,10 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 6 — Polish, failure lab, submission pack
-- **Status:** Phases 0–5 done; Phase 5 merged to `main` (`b7fe689`); owner's real calendar + Netlify sign-in checked live
-- **Next step:** Phase 6
-- **Blocked by:** nothing
+- **Active phase:** M3 — owner submits
+- **Status:** Phases 0–6 done; Phase 6 merged to `main` (`3e49aa7`); failure lab checked live
+- **Next step:** owner submits with `SUBMISSION.md`. Phase 7 (P1 extras) only before the internal cutoff, Dec 14 11:00 PM WAT
+- **Blocked by:** owner — M3 (submit the form)
 
 ## 2. Phase tracker
 
@@ -27,8 +27,8 @@
 | 4 — Database + sharing (Gate 0.3) | Done | 2026-12-10 | `e60f90c` | B done |
 | M2 — Owner creates Netlify OAuth app | Done | 2026-12-11 | | — |
 | 5 — Netlify district (Gate 0.4) | Done | 2026-12-11 | `8d74528` | — |
-| 6 — Polish + submission pack | Not started | | | C |
-| M3 — Owner submits | Not started | | | — |
+| 6 — Polish + submission pack | Done | 2026-12-11 | `1eed833` | C done |
+| M3 — Owner submits | Asked 2026-12-11 | | | — |
 | 7 — P1 extras | Not started | | | — |
 
 Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
@@ -47,6 +47,10 @@ Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
 | Live AI sorting | `curl -X POST …/api/classify` with 4 titles (dev deploy) | `sortedBy:"ai"`, labels without names ("1:1 with Sam" → "1:1 check-in") | 2026-12-10 |
 | Live AI report | `curl -X POST …/api/report` (production) | 3 of 4 AI templates passed validation; 1 failed and fell back to the labelled template | 2026-12-10 |
 | Live sharing (dev deploy) | `curl` POST/GET/DELETE `/api/cities` | Save → 12-char slug + key; open returns the summary; extra fields → `invalid_summary`; wrong key → `forbidden`; right key → `{ok:true}`, then `city_not_found`; `/c/*` sends `X-Robots-Tag: noindex` | 2026-12-10 |
+| Clean clone | `git clone` → `npm ci` → `npm run verify` | Pass, 109 tests | 2026-12-11 |
+| First load | `npm run build` | Main JS 358 KB (113 KB gzip); 3D code loads separately (934 KB) | 2026-12-11 |
+| Keyboard + 390 px | Playwright tab walk on `/` and `/sample` | Every control named and reachable; slider moves with arrow keys | 2026-12-11 |
+| Failure lab (live) | Playwright on https://hourtown.netlify.app | .png → not a calendar + help; empty calendar → no events + sample; `?nogl` → table; unknown link → not found + Build your own; share → private window opens read-only with noindex; delete → gone | 2026-12-11 |
 | Live rate limit | 70 bad requests to `/api/classify` in ~40 s (production) | 429 after ~10 per minute per IP; not seen on the `dev` branch deploy | 2026-12-10 |
 
 Test counts here are the only ones quoted in README and the submission.
@@ -110,6 +114,10 @@ See `REAL_VS_MOCKED.md`. Short version: only the placeholder landing and `/api/h
 ## 10. Build log
 
 Newest first. One line per phase or meaningful change.
+
+- **2026-12-11** — City polish on a branch (not merged): houses for personal/other plans so light calendars look lived-in, taller Netlify towers with crowns, podiums and antennas, rooftop caps on towers, sidewalks and road markings. `npm run verify` passes (116 tests, 19 files). New shot `uploaded-light` from `tests/fixtures/light.ics`; `SHOTS_ONLY=a,b npm run shots` runs a subset.
+
+- **2026-12-11** — Phase 6 done: 3D code split out (first load 1.29 MB → 358 KB), district label for shared cities, keyboard focus on selects, README/REAL_VS_MOCKED final, `SUBMISSION.md`. Clean-clone verify passes; failure lab checked live. Merged to `main` (`3e49aa7`).
 
 - **2026-12-11** — Phase 5 live (`b7fe689`): owner's OAuth sign-in worked (5 deploys). Real-calendar check found two issues, fixed on `dev` (`43c213d`): sparse calendars built no towers (3 h rule removed), report hours rounded differently from cards.
 

@@ -151,7 +151,7 @@ DROP YOUR CALENDAR → YOUR CITY BUILDS → TAP A TOWER → SEE THE REAL HOURS �
 | FR-AI-001 | P0 | **Rules first:** simple rules sort obvious titles in the browser. Only unclear titles from the biggest series (max 80) go to `/api/classify`, which asks AI Gateway for compact answers: per series, a `category` (`meeting`, `focus`, `travel`, `personal`, `other`) and a short safe `label` with no people's names. | Response is validated against a strict schema. Invalid or late (> 20 s) → rule-based fallback, and the UI shows "Sorted with simple rules". |
 | FR-AI-002 | P0 | `/api/report` writes the Mayor's report (≤ 90 words) from aggregate numbers only. Numbers are placeholders the app fills in (e.g. `{meetingHours}`), so the AI can never get a number wrong. | Report text contains no digits that didn't come from placeholders (test). AI failure → a short template report, labelled. |
 | FR-CITY-001 | P0 | Layout is deterministic: the same summary always gives the same city. | Test: layout(summary) is identical across 3 runs. |
-| FR-CITY-002 | P0 | 12 month districts. Meeting series → towers (height from that month's hours). Focus hours → parks with trees. Cancelled → ruins. Travel/holiday days → beach or airport. | Each object type renders for the sample city. Tower heights follow the hours. |
+| FR-CITY-002 | P0 | 12 month districts. Meeting series → towers (height from that month's hours). Personal/other series → small houses (up to 4 per lot). Focus hours → parks with trees. Cancelled → ruins. Travel/holiday days → beach or airport. | Each object type renders for the sample city. Tower heights follow the hours. |
 | FR-CITY-003 | P0 | Month slider + play button. Time-of-day lighting follows the month (as in the prototype). December = night, lit windows, light snow. On first load the city builds Jan → Dec. | Matches `docs/prototype.html` behaviour. |
 | FR-CITY-004 | P0 | Tap or click a building → camera eases to it → card with the real numbers. | Card numbers equal the summary values (test on sample). |
 | FR-CITY-005 | P0 | List view: the same data as a table. Shown automatically when WebGL is missing. Keyboard reachable. | Toggling City/List works. Forcing no-WebGL shows the list. |
@@ -316,6 +316,9 @@ No extra endpoints beyond this table.
 
 | Date | Decision | Reason / evidence |
 |---|---|---|
+| 2026-12-11 | Personal and other series become small houses (one per series per month, up to 4 on a lot; each month keeps a lot for them) | Owner's real check: a light calendar built a near-empty city. These series were already in the summary but never drawn, so houses add real data, not decoration. |
+| 2026-12-11 | Static road markings, sidewalks and site podiums are allowed; anything that looks like activity (cars, people) still needs data | They are ground, not buildings or activity, so the core guarantee holds. Cars stay out (decision of 2026-12-10). |
+| 2026-12-11 | Netlify towers start taller (base 3, +0.25 per deploy) with a glowing crown and antenna; meeting towers start at 2 | Owner's real check: a site with few deploys looked smaller than a house. Card still shows the exact deploy count. |
 | 2026-12-10 | Name: Hourtown | Chosen by owner |
 | 2026-12-10 | Real 3D (React Three Fiber) with a locked isometric orthographic camera; pan + zoom + tap only | Wow of 3D, ease of 2D; prototype approved (`docs/prototype.html`) |
 | 2026-12-10 | Netlify Functions + Netlify Database instead of Express + MongoDB | Primitives must power core features |
@@ -562,18 +565,18 @@ Order: poster PNG → compare cities → GPX trails. Each one is its own commit;
 
 ## 30. Definition of finished
 
-- [ ] A stranger can open the live site and reach a built sample city in one click.
-- [ ] A stranger with their own calendar (any app, any time zone) can build, share and delete their city with no account.
-- [ ] Rate limits, size limits and noindex are live; `/privacy` matches the code.
-- [ ] A real calendar export builds a real city; AI sorting and the report work live.
-- [ ] Share link works in a private window.
-- [ ] Netlify district works with a real account.
-- [ ] All 6 failure lab cases handled live.
-- [ ] Every invariant in §11 has a passing test.
-- [ ] Clean clone → install → verify passes.
-- [ ] 390 px and keyboard checks pass; reduced motion respected.
-- [ ] §17, REAL_VS_MOCKED.md, UI labels and README agree.
-- [ ] PROJECT_STATE.md is current; `SUBMISSION.md` filled.
+- [x] A stranger can open the live site and reach a built sample city in one click.
+- [x] A stranger with their own calendar (any app, any time zone) can build, share and delete their city with no account.
+- [x] Rate limits, size limits and noindex are live; `/privacy` matches the code.
+- [x] A real calendar export builds a real city; AI sorting and the report work live.
+- [x] Share link works in a private window.
+- [x] Netlify district works with a real account.
+- [x] All 6 failure lab cases handled live (1, 2, 5, 6 triggered on the live site 2026-12-11; 3 and 4 need a real outage, so they are covered by tests and the labelled fallbacks).
+- [x] Every invariant in §11 has a passing test.
+- [x] Clean clone → install → verify passes.
+- [x] 390 px and keyboard checks pass; reduced motion respected.
+- [x] §17, REAL_VS_MOCKED.md, UI labels and README agree.
+- [x] PROJECT_STATE.md is current; `SUBMISSION.md` filled.
 
 ---
 
@@ -584,7 +587,7 @@ Order: poster PNG → compare cities → GPX trails. Each one is its own commit;
 | Name, email | Owner fills in |
 | App name | Hourtown |
 | Description | README intro (≤ 100 words) |
-| Live site URL | [ ] |
+| Live site URL | https://hourtown.netlify.app |
 | Netlify team | Owner's team name |
 | Theme | Year in review |
 | Primitive used | AI Gateway + Database |

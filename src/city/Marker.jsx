@@ -13,7 +13,7 @@ export default function Marker({ selection, reducedMotion }) {
     mesh.current.visible = Boolean(target);
     if (!target) return;
     const { group, values, index } = target;
-    const top = group.kind === "y" ? GROUND_Y + values[index] : MARKER.parkTop;
+    const top = group.kind === "y" ? GROUND_Y + values[index] + MARKER.capLift : group.top ?? MARKER.parkTop;
     const bob = reducedMotion ? 0 : Math.sin(clock.elapsedTime * MARKER.bobSpeed) * MARKER.bob;
     mesh.current.position.set(group.x, top + MARKER.lift + bob, group.z);
   });

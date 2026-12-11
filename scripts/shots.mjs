@@ -21,6 +21,7 @@ const SHOTS = [
   { name: "no-webgl", path: "/sample?nogl", wait: SETTLE_MS },
   { name: "upload", path: "/", wait: SETTLE_MS, act: (page) => page.getByRole("button", { name: "Build my city" }).click() },
   { name: "uploaded-fixture", path: "/", reduced: true, wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/recurring.ics") },
+  { name: "uploaded-light", path: "/", reduced: true, wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/light.ics") },
   { name: "upload-years", path: "/", wait: SETTLE_MS, act: (page) => uploadFile(page, "tests/fixtures/years.ics") },
   { name: "upload-not-calendar", path: "/", wait: SETTLE_MS, act: (page) => uploadFile(page, "package.json") },
   { name: "share-done", path: "/", reduced: true, fakeApi: true, wait: SETTLE_MS, act: shareUpload },
@@ -60,6 +61,7 @@ async function tapUntilCard(page, viewport) {
   }
   throw new Error("No building found to tap");
 }
+const ONLY = process.env.SHOTS_ONLY?.split(",");
 const SERVER_WAIT_MS = 15000;
 const POLL_MS = 250;
 const GL_ARGS = ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"];
@@ -79,7 +81,7 @@ async function capture() {
   const browser = await chromium.launch({ args: GL_ARGS });
   try {
     for (const viewport of VIEWPORTS) {
-      for (const shot of SHOTS) {
+      for (const shot of SHOTS.filter((s) => !ONLY || ONLY.includes(s.name))) {
         const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
         page.on("pageerror", (error) => console.error(`page error on ${shot.name}: ${error.message}`));
         if (shot.reduced) await page.emulateMedia({ reducedMotion: "reduce" });

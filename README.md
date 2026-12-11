@@ -4,7 +4,7 @@
 
 **Your year in time, built as a tiny city you can explore.**
 
-Hourtown turns your 2026 calendar and your Netlify deploys into a small 3D town. Every recurring meeting becomes a tower, focus time grows into parks, cancelled meetings turn to ruins, and every site you shipped rises in a glowing Netlify district. Drag through the months and watch the city build itself, from a winter morning to a snowy December night.
+Hourtown turns your 2026 calendar and your Netlify deploys into a small 3D town. Every recurring meeting becomes a tower, the rest of your plans become little houses, focus time grows into parks, cancelled meetings turn to ruins, and every site you shipped rises in a glowing Netlify district. Drag through the months and watch the city build itself, from a winter morning to a snowy December night.
 
 [Live site](https://hourtown.netlify.app) · [Sample city](https://hourtown.netlify.app/sample) · Built for Netlify Unwrapped (Week 2 — Year in review)
 
@@ -16,7 +16,7 @@ A 1-hour weekly sync is 52 hours a year — more than a full work week. Calendar
 
 - Works with any calendar app that exports `.ics` (Google, Apple, Outlook and more), in any time zone, no account needed.
 - Drop a `.ics` or Google Calendar `.zip` export — it's read in your browser.
-- AI sorts your events into towers, parks, ruins and beaches.
+- AI sorts your events into towers, houses, parks, ruins and beaches.
 - Drag the month slider: the light, the city and the numbers follow.
 - Connect Netlify to see what you shipped next to where your time went.
 - Share your city with one link.

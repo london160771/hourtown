@@ -12,7 +12,7 @@
 
 - **Active phase:** M3 — owner submits
 - **Status:** Phases 0–6 done; Phase 6 merged to `main` (`3e49aa7`); failure lab checked live
-- **Next step:** owner submits with `SUBMISSION.md`. Phase 7 extras (year tour, postcard PNG, compare) are on `dev`; merging to `main` waits for the owner's OK (15 credits). Internal cutoff Dec 14 11:00 PM WAT
+- **Next step:** owner submits with `SUBMISSION.md`. Phase 7 extras (year tour, postcard PNG, compare) are live (merged `e5a58c0`, 8th production deploy). Internal cutoff Dec 14 11:00 PM WAT
 - **Blocked by:** owner — M3 (submit the form)
 
 ## 2. Phase tracker
@@ -29,7 +29,7 @@
 | 5 — Netlify district (Gate 0.4) | Done | 2026-12-11 | `8d74528` | — |
 | 6 — Polish + submission pack | Done | 2026-12-11 | `1eed833` | C done |
 | M3 — Owner submits | Asked 2026-12-11 | | | — |
-| 7 — P1 extras (tour, postcard, compare) | Built on `dev`, not merged | 2026-12-11 | see build log | — |
+| 7 — P1 extras (tour, postcard, compare) | Done, merged to `main` (`e5a58c0`), live checked | 2026-12-11 | `d3fc9ca` | — |
 
 Never mark a phase Done until its PRD acceptance criteria pass and it is pushed.
 
